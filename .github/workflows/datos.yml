@@ -2,8 +2,6 @@ name: Preparar datos sin conexión
 
 # Rehace los paquetes de relieve y vuelve a bajar localidades y torres. Se usa a mano o desde una rama datos-*
 on:
-  push:
-    branches: ['datos-**']
   workflow_dispatch:
 
 permissions:

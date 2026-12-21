@@ -202,6 +202,8 @@ public class MainActivity extends Activity implements SensorEventListener {
                     Uri.fromParts("package", getPackageName(), null))));
         }
 
+        @JavascriptInterface public void bajarZona() { h.post(() -> motor.paquetes.bajarZona()); }
+
         @JavascriptInterface public void instalar() { act.instalarAhora(); }
 
         /** true una sola vez, la primera que se abre después de actualizarse. */

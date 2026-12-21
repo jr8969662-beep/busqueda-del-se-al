@@ -125,7 +125,7 @@ public final class Actualizador {
         } else hilo.execute(this::instalar);
     }
 
-    private static HttpURLConnection conectar(String u) throws IOException {
+    static HttpURLConnection conectar(String u) throws IOException {
         HttpURLConnection c = (HttpURLConnection) new URL(u).openConnection();
         c.setConnectTimeout(15000);
         c.setReadTimeout(30000);

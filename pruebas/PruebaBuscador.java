@@ -41,6 +41,20 @@ public class PruebaBuscador {
             sin.add(new double[]{x.lat, x.lon});
         }
         ver(true, "no repite lugares donde ya se probo sin suerte");
-        ver(b.buscar(-34.6, -58.4, "C", sin).isEmpty(), "fuera de la zona no inventa nada");
+        ver(!b.hayRelieve(-41.13, -71.31), "Bariloche: sin paquete no hay relieve");
+        ver(b.buscar(-33.45, -70.66, "C", sin).stream().allMatch(l -> l.pueblo), "fuera del pais no inventa nada");
+        // Con los paquetes bajados (carpeta en el primer argumento) funciona en todo el pais
+        if (a.length > 0) {
+            for (File f : new File(a[0]).listFiles((d, n) -> n.endsWith(".bin")))
+                b.agregarRelieve(new RandomAccessFile(f, "r").getChannel().map(FileChannel.MapMode.READ_ONLY, 0, f.length()));
+            Object[][] R = {{"Bariloche", -41.133, -71.310, 893}, {"Mendoza", -32.89, -68.845, 760}, {"Uspallata", -32.593, -69.345, 1890}, {"Tandil", -37.32, -59.13, 180}, {"Ushuaia", -54.80, -68.30, 20}, {"El Chalten", -49.331, -72.886, 405}, {"Ischigualasto", -30.16, -67.84, 1300}, {"Obelisco", -34.6037, -58.3816, 25}};
+            for (Object[] l : R) {
+                double la = (double) l[1], lo = (double) l[2];
+                int e = t.altura((int) t.x(lo), (int) t.y(la));
+                System.out.println(l[0] + ": altura " + e + " (real " + l[3] + ")  Claro " + Math.round(b.estimar(la, lo, "C")) + " dBm");
+                ver(Math.abs(e - (int) l[3]) < 120, (String) l[0]);
+                for (Buscador.Lugar x : b.buscar(la + .12, lo - .05, "C", Collections.singletonList(new double[]{la + .12, lo - .05}))) System.out.println("   " + txt(x));
+            }
+        }
     }
 }

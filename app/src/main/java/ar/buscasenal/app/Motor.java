@@ -101,6 +101,10 @@ public final class Motor {
         tel = (TelephonyManager) c.getSystemService(Context.TELEPHONY_SERVICE);
         loc = (LocationManager) c.getSystemService(Context.LOCATION_SERVICE);
         rastro = new Rastro(new File(c.getFilesDir(), "rastro.csv"));
+        paquetes = new Paquetes(c, b -> taller.execute(() -> {
+            if (buscador != null) buscador.agregarRelieve(b);
+            h.post(() -> { if (!hayDatos) forzar = true; });
+        }));
     }
 
     boolean permiso() {
@@ -139,6 +143,7 @@ public final class Motor {
 
     private void apagar() {
         activo = false;
+        paquetes.parar();
         h.removeCallbacks(latido);
         try {
             if (Build.VERSION.SDK_INT >= 31) dejarNuevo();
@@ -154,6 +159,8 @@ public final class Motor {
             pedirCeldas();
             revisarCambio();
             revisarBusqueda();
+            if (ultima != null) paquetes.ubicar(ultima.getLatitude(), ultima.getLongitude());
+            paquetes.revisar();
             h.postDelayed(this, 2000);
         }
     };
@@ -424,6 +431,7 @@ public final class Motor {
     }
 
     private final ExecutorService taller = Executors.newSingleThreadExecutor();
+    final Paquetes paquetes;
     private Buscador buscador;            // solo lo usa el taller
     private boolean buscando, forzar = true, hayDatos = true;
     private double[] buscadoEn;           // dónde se hizo la última búsqueda
@@ -507,8 +515,10 @@ public final class Motor {
         try (AssetFileDescriptor f = ctx.getAssets().openFd("relieve.bin");
              FileInputStream i = new FileInputStream(f.getFileDescriptor());
              InputStreamReader l = new InputStreamReader(ctx.getAssets().open("antenas.csv"), StandardCharsets.UTF_8)) {
-            return new Buscador(new Terreno(i.getChannel().map(FileChannel.MapMode.READ_ONLY,
+            Buscador b = new Buscador(new Terreno(i.getChannel().map(FileChannel.MapMode.READ_ONLY,
                     f.getStartOffset(), f.getLength())), l);
+            for (java.nio.ByteBuffer p : paquetes.guardados()) b.agregarRelieve(p);
+            return b;
         }
     }
 
@@ -596,6 +606,9 @@ public final class Motor {
         o.put("falta", falta());
         o.put("buscando", buscando || buscadoEn == null);
         o.put("hayDatos", hayDatos);
+        // Salta y Jujuy vienen con la app
+        o.put("mapas", paquetes.estado(ultima == null || ultima.getLatitude() > -26.5 && ultima.getLatitude() < -21.7
+                && ultima.getLongitude() > -68.7 && ultima.getLongitude() < -62.2));
         o.put("satelites", satelites);
         o.put("satUsados", satUsados);
         o.put("doble", dobleFrecuencia);

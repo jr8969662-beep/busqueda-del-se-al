@@ -15,6 +15,7 @@ android {
         // De dónde se baja la actualización
         resValue("string", "origen", (project.findProperty("origen") as String?)
             ?: "https://github.com/jr8969662-beep/busqueda-del-se-al/releases/download/apk/")
+        resValue("string", "origen_relieve", "https://github.com/jr8969662-beep/busqueda-del-se-al/releases/download/relieve/")
         versionName = (project.findProperty("appVersion") as String?) ?: "1"
     }
 
