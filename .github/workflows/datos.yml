@@ -15,30 +15,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: pip install numpy pillow
-      - name: Fuentes
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          set +e
-          mkdir -p f datos/crudo
-          gh api repos/NorthveilSystems/treadstone-celldata/releases/tags/2026-11 --jq '.assets[]|.name+" "+(.size|tostring)' | grep -iE "722|readme|index" 
-          gh release download 2026-11 -R NorthveilSystems/treadstone-celldata -p '*722*' -D f/tread; ls -la f/tread
-          gh api repos/edge-sentinel-crypto/edge-sentinel/releases/tags/tower-data --jq '.assets[]|.name+" "+(.size|tostring)' | head -40
-          gh release download tower-data -R edge-sentinel-crypto/edge-sentinel -p '*722*' -D f/edge; gh release download tower-data -R edge-sentinel-crypto/edge-sentinel -p '*AR*' -D f/edge; ls -la f/edge
-          curl -sL -o f/hf.csv.gz https://huggingface.co/datasets/yuiseki/opencellid/resolve/main/raw/2026-10-06/cell_towers.csv.gz; ls -la f/hf.csv.gz
-          zcat f/hf.csv.gz | head -2
-          zcat f/hf.csv.gz | awk -F, '$2==722' | gzip -9 > datos/crudo/hf722.csv.gz
-          cp f/tread/* f/edge/* datos/crudo/
-          Q='[out:json][timeout:170];(nwr["man_made"~"^(mast|tower|communications_tower|antenna)$"](-26.5,-68.7,-21.7,-62.2);nwr["tower:type"="communication"](-26.5,-68.7,-21.7,-62.2);nwr["communication:mobile_phone"](-26.5,-68.7,-21.7,-62.2););out center tags;'
-          for S in https://overpass-api.de/api/interpreter https://overpass.kumi.systems/api/interpreter https://overpass.private.coffee/api/interpreter; do
-            curl -s -m 200 -A "busca-senal (github jr8969662-beep)" --data-urlencode "data=$Q" $S -o datos/crudo/osm.json && python3 -c "import json;print('osm',len(json.load(open('datos/crudo/osm.json'))['elements']))" && break; done
-          curl -s -m 60 "https://datos.gob.ar/api/3/action/package_search?q=conectividad+internet+enacom&rows=20" | python3 -c "
-          import json,sys
-          for p in json.load(sys.stdin)['result']['results']:
-              for r in p['resources']: print(p['title'],'|',r['name'],'|',r['url'])"
-          curl -sL -m 60 -o datos/crudo/conect.html -w 'indicadores %{http_code} %{size_download}\n' https://indicadores.enacom.gob.ar/Mapas/conectividad
-          curl -sL -m 60 -w 'junar %{http_code}\n' https://datosabiertos.enacom.gob.ar/dataviews/241399/conectividad-al-servicio-de-internet/ | head -c 1500
-          find datos/crudo -size +20M -delete; ls -la datos/crudo
+      - name: Localidades
+        run: python datos/enacom.py
       - name: Guardar
         if: always()
         run: |
