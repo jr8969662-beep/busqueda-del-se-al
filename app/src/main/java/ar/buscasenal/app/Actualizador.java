@@ -59,6 +59,7 @@ public final class Actualizador {
     private volatile long nueva;           // número de la versión preparada
     private volatile boolean conPregunta;  // Android quiere que la persona confirme
     private volatile Intent confirmar;
+    private volatile boolean abriendo;
     volatile boolean enPantalla;
 
     private Actualizador(Context c) {
@@ -88,7 +89,7 @@ public final class Actualizador {
     /** Se llama seguido con la app abierta; solo hace algo si hay Wi-Fi y pasó un rato. */
     void revisar() {
         long ahora = SystemClock.elapsedRealtime();
-        if (trabajando || sesion != -1 || ahora - revisado < CADA_MS || !permitido() || !wifi()) return;
+        if (trabajando || abriendo || confirmar != null || sesion != -1 || ahora - revisado < CADA_MS || !permitido() || !wifi()) return;
         revisado = ahora;
         trabajando = true;
         hilo.execute(() -> {
@@ -205,12 +206,14 @@ public final class Actualizador {
         int id = sesion;
         if (id == -1) return;
         sesion = -1;
+        abriendo = true;
         try (PackageInstaller.Session s = ctx.getPackageManager().getPackageInstaller().openSession(id)) {
-            Intent i = new Intent(ctx, Respuesta.class);
+            Intent i = new Intent(ctx, Respuesta.class).addFlags(Intent.FLAG_RECEIVER_FOREGROUND); // que no espere en la cola
             int f = PendingIntent.FLAG_UPDATE_CURRENT | (Build.VERSION.SDK_INT >= 31 ? PendingIntent.FLAG_MUTABLE : 0);
             s.commit(PendingIntent.getBroadcast(ctx, id, i, f).getIntentSender());
         } catch (IOException | RuntimeException e) {
             Log.w(TAG, "No se pudo instalar", e);
+            abriendo = false;
             revisado = SystemClock.elapsedRealtime() - CADA_MS + 60000;
         }
     }
@@ -224,6 +227,7 @@ public final class Actualizador {
     public static final class Respuesta extends BroadcastReceiver {
         @Override public void onReceive(Context c, Intent i) {
             Actualizador a = get(c);
+            a.abriendo = false;
             int e = i.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE);
             if (e == PackageInstaller.STATUS_PENDING_USER_ACTION) {
                 a.conPregunta = true;
@@ -241,7 +245,7 @@ public final class Actualizador {
     JSONObject estado() throws JSONException {
         String f = !permitido() ? (wifi() ? "permiso" : "")
                 : confirmar != null || sesion != -1 && conPregunta ? "lista"
-                : sesion != -1 ? "alSalir" : avance >= 0 ? "bajando" : "";
+                : abriendo ? "abriendo" : sesion != -1 ? "alSalir" : avance >= 0 ? "bajando" : "";
         return new JSONObject().put("fase", f).put("avance", avance).put("version", nueva);
     }
 }

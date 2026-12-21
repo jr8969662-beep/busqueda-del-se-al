@@ -180,6 +180,7 @@ const App={
     else if(p&&p.edad>20)aviso(`Sin GPS desde hace ${p.edad<90?p.edad+' s':Math.round(p.edad/60)+' min'}. Buscá un claro con cielo abierto.`);
     else if(libre&&nuevaHasta>Date.now())aviso(`Listo: la app se actualizó a la versión ${T.version()}.`);
     else if(libre&&e.act.fase==='permiso')aviso('Para que la app se actualice sola, activá «Permitir de esta fuente».','Activar',()=>T.permitirActualizar());
+    else if(libre&&e.act.fase==='abriendo')aviso('Abriendo el instalador…');
     else if(libre&&e.act.fase==='lista')aviso(`Está lista la versión ${e.act.version}.`,'Instalar',()=>T.instalar());
     else if(rumbo!=null&&iman)aviso('Hay metal o un imán cerca: la brújula puede marcar mal. Alejate del auto o sacá la funda.');
     else if(rumbo!=null&&calidad<=1)aviso('Brújula imprecisa: mové el teléfono dibujando un 8 en el aire.');
