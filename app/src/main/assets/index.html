@@ -24,7 +24,7 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:ro
 #detalle{color:var(--suave);font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #detalle:empty{display:none}
 #graf{width:64px;height:28px;flex:none}
-#menuBtn{width:48px;display:grid;place-items:center;flex:none}
+#menuBtn{width:48px;display:flex;align-items:center;justify-content:center;flex:none}
 #estado{display:flex;border-top:1px solid var(--linea);border-bottom:1px solid var(--linea)}
 #estado button{flex:1;min-width:0;text-align:left;padding:5px 8px 6px 16px;min-height:50px}
 #estado button+button{border-left:1px solid var(--linea)}
@@ -36,10 +36,10 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:ro
 #aviso button{background:var(--ambar);color:#241800;border-radius:8px;padding:0 14px;font-weight:700;min-height:44px;flex:none}
 #zona{flex:1;position:relative;min-height:150px}
 #lienzo{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%}
-#vista{position:absolute;left:12px;top:10px;width:56px;height:54px;border-radius:12px;background:var(--alto);display:grid;place-items:center;align-content:center;grid-gap:1px;font-size:12px;font-weight:600;z-index:1}
+#vista{position:absolute;left:12px;top:10px;width:56px;height:54px;border-radius:12px;background:var(--alto);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;font-weight:600;z-index:1}
 #num{position:absolute;right:14px;top:8px;color:var(--suave);font-size:12.5px;max-width:92px;text-align:right}
 #zoom{position:absolute;right:12px;bottom:8px;display:flex;flex-direction:column}
-#zoom button{width:48px;height:48px;border-radius:50%;background:var(--alto);display:grid;place-items:center}
+#zoom button{width:48px;height:48px;border-radius:50%;background:var(--alto);display:flex;align-items:center;justify-content:center}
 #guia{padding:2px 16px 10px;text-align:center}
 #giro{font-size:19px;font-weight:600}
 #dist{font-size:46px;font-weight:700;line-height:1.05;font-variant-numeric:tabular-nums}
@@ -70,7 +70,7 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:ro
 #menuInf p{padding:14px 20px 4px;color:#cfdbd4;font-size:14.5px}
 #hoja{position:fixed;top:0;right:0;bottom:0;left:0;background:var(--fondo);overflow:auto;padding:0 20px 32px;z-index:6}
 #hoja header{position:sticky;top:0;background:var(--fondo);display:flex;align-items:center;margin-left:-14px;padding:8px 0}
-#hoja header button{width:48px;display:grid;place-items:center}
+#hoja header button{width:48px;display:flex;align-items:center;justify-content:center}
 #hoja h1{font-size:20px}
 #hoja h2{font-size:17px;margin:18px 0 4px}
 #hoja p{color:#cfdbd4}#hoja p+p{margin-top:9px}
@@ -172,17 +172,17 @@ const App={
     txt('#gps',!e.permiso?'Sin permiso':!e.gps?'Apagado':!p?'Buscando':viejo?'Sin respuesta':`± ${p.precision} m`);
     $('#gps').style.setProperty('--c',!e.permiso||!e.gps||viejo?C.rojo:!p?C.suave:p.precision<=8?C.verde:p.precision<=20?C.ambar:C.rojo);
     estadoBrujula();
+    const libre=e.listo&&!e.falta&&e.act; // no lo está guiando: se puede hablar de actualizaciones
     if(!e.permiso)aviso('Falta el permiso de ubicación precisa. Sin eso no puede medir ni guiarte.','Permitir',()=>T.permisos());
     else if(!e.gps)aviso('La ubicación del teléfono está apagada.','Prender',()=>T.ajustesGps());
     else if(e.avion)aviso('Está en modo avión: sacalo para poder medir la señal.');
     else if(!e.chip)aviso('No hay un chip puesto: no se puede medir tu señal.');
     else if(p&&p.edad>20)aviso(`Sin GPS desde hace ${p.edad<90?p.edad+' s':Math.round(p.edad/60)+' min'}. Buscá un claro con cielo abierto.`);
+    else if(libre&&nuevaHasta>Date.now())aviso(`Listo: la app se actualizó a la versión ${T.version()}.`);
+    else if(libre&&e.act.fase==='permiso')aviso('Para que la app se actualice sola, activá «Permitir de esta fuente».','Activar',()=>T.permitirActualizar());
+    else if(libre&&e.act.fase==='lista')aviso(`Está lista la versión ${e.act.version}.`,'Instalar',()=>T.instalar());
     else if(rumbo!=null&&iman)aviso('Hay metal o un imán cerca: la brújula puede marcar mal. Alejate del auto o sacá la funda.');
     else if(rumbo!=null&&calidad<=1)aviso('Brújula imprecisa: mové el teléfono dibujando un 8 en el aire.');
-    else if(nuevaHasta>Date.now())aviso(`Listo: la app se actualizó a la versión ${T.version()}.`);
-    else if(!s&&e.listo||!e.act)aviso('');
-    else if(e.act.fase==='permiso')aviso('Para que la app se actualice sola, activá «Permitir de esta fuente».','Activar',()=>T.permitirActualizar());
-    else if(e.act.fase==='lista')aviso(`Está lista la versión ${e.act.version}.`,'Instalar',()=>T.instalar());
     else aviso('');
     txt('#num',(e.act&&e.act.fase==='bajando'?`Bajando actualización ${e.act.avance}%`:e.act&&e.act.fase==='alSalir'?`v${e.act.version} se instala al salir`:'v'+T.version()));
     textos();
