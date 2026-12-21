@@ -13,8 +13,9 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;min-height:
 button:active{opacity:.6}
 svg{display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 [hidden]{display:none!important}
-#senal{display:flex;align-items:center;gap:12px;padding:10px 6px 6px 16px}
-#barras{display:flex;align-items:flex-end;gap:3px;height:30px;flex:none}
+#senal{display:flex;align-items:center;padding:10px 6px 6px 16px}
+#senal>*+*{margin-left:12px}#barras i+i{margin-left:3px}#aviso button{margin-left:12px}#zoom button+button{margin-top:8px}#abajo .sec{margin-left:8px}#abajo .sec svg{margin-bottom:3px}#menuInf button span+i{margin-left:14px}#hoja h1{margin-left:8px}
+#barras{display:flex;align-items:flex-end;height:30px;flex:none}
 #barras i{width:6px;border-radius:1.5px;background:var(--linea)}
 #barras i:nth-child(1){height:30%}#barras i:nth-child(2){height:53%}#barras i:nth-child(3){height:76%}#barras i:nth-child(4){height:100%}
 #barras i.on{background:var(--verde)}
@@ -24,20 +25,20 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:ro
 #detalle:empty{display:none}
 #graf{width:64px;height:28px;flex:none}
 #menuBtn{width:48px;display:grid;place-items:center;flex:none}
-#estado{display:flex;border-block:1px solid var(--linea)}
+#estado{display:flex;border-top:1px solid var(--linea);border-bottom:1px solid var(--linea)}
 #estado button{flex:1;min-width:0;text-align:left;padding:5px 8px 6px 16px;min-height:50px}
 #estado button+button{border-left:1px solid var(--linea)}
 #estado small{display:block;color:var(--suave);font-size:12.5px}
 #estado b{font-size:15px;font-weight:600;white-space:nowrap}
 #estado b::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px;background:var(--c,var(--suave))}
-#aviso{padding:8px 16px;background:#3b2d12;color:#ffe2a8;font-size:14px;display:flex;align-items:center;gap:12px}
+#aviso{padding:8px 16px;background:#3b2d12;color:#ffe2a8;font-size:14px;display:flex;align-items:center}
 #aviso span{flex:1}
 #aviso button{background:var(--ambar);color:#241800;border-radius:8px;padding:0 14px;font-weight:700;min-height:44px;flex:none}
 #zona{flex:1;position:relative;min-height:150px}
-#lienzo{position:absolute;inset:0;width:100%;height:100%}
-#vista{position:absolute;left:12px;top:10px;width:56px;height:54px;border-radius:12px;background:var(--alto);display:grid;place-items:center;align-content:center;gap:1px;font-size:12px;font-weight:600;z-index:1}
+#lienzo{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%}
+#vista{position:absolute;left:12px;top:10px;width:56px;height:54px;border-radius:12px;background:var(--alto);display:grid;place-items:center;align-content:center;grid-gap:1px;font-size:12px;font-weight:600;z-index:1}
 #num{position:absolute;right:14px;top:8px;color:var(--suave);font-size:12.5px;max-width:92px;text-align:right}
-#zoom{position:absolute;right:12px;bottom:8px;display:flex;flex-direction:column;gap:8px}
+#zoom{position:absolute;right:12px;bottom:8px;display:flex;flex-direction:column}
 #zoom button{width:48px;height:48px;border-radius:50%;background:var(--alto);display:grid;place-items:center}
 #guia{padding:2px 16px 10px;text-align:center}
 #giro{font-size:19px;font-weight:600}
@@ -45,30 +46,30 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:ro
 #dist.chico{font-size:20px;line-height:1.3}
 #sub{color:var(--suave);font-size:14px;text-wrap:balance}
 #opciones{display:flex;border-top:1px solid var(--linea)}
-#opciones button{flex:1;min-width:0;text-align:left;padding:7px 10px 8px 16px;display:flex;align-items:center;gap:6px}
+#opciones button{flex:1;min-width:0;text-align:left;padding:7px 10px 8px 16px;display:flex;align-items:center}
 #opciones button+button{border-left:1px solid var(--linea)}
 #opciones span{flex:1;min-width:0}
 #opciones small{display:block;color:var(--suave);font-size:12.5px}
 #opciones b{font-weight:600;font-size:15px;white-space:nowrap}
 #opciones svg{flex:none;color:var(--suave)}
-#abajo{display:flex;gap:8px;padding:10px 12px 12px;background:var(--panel);border-top:1px solid var(--linea)}
+#abajo{display:flex;padding:10px 12px 12px;background:var(--panel);border-top:1px solid var(--linea)}
 #buscar{flex:1;background:var(--verde);color:#08231a;font-weight:700;font-size:16.5px;border-radius:12px;min-height:58px;line-height:1.15}
-#abajo .sec{width:88px;background:var(--alto);border-radius:12px;font-weight:600;font-size:12.5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+#abajo .sec{width:88px;background:var(--alto);border-radius:12px;font-weight:600;font-size:12.5px;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .ch{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
-#velo{position:fixed;inset:0;background:#000a;z-index:4}
+#velo{position:fixed;top:0;right:0;bottom:0;left:0;background:#000a;z-index:4}
 #menuInf{max-height:80%;overflow:auto;position:fixed;left:0;right:0;bottom:0;background:var(--panel);border-radius:18px 18px 0 0;padding:18px 0 14px;z-index:5}
 #menuInf h2{font-size:18px;padding:0 20px 8px}
-#menuInf button{display:flex;width:100%;text-align:left;align-items:center;gap:14px;padding:10px 20px}
+#menuInf button{display:flex;width:100%;text-align:left;align-items:center;padding:10px 20px}
 #menuInf button span{flex:1}
 #menuInf button b{display:block;font-weight:600}
 #menuInf button small{color:var(--suave);font-size:14px}
 #menuInf button i.r{width:22px;height:22px;border-radius:50%;border:2px solid var(--suave);flex:none}
 #menuInf button[aria-pressed=true] i.r{border:7px solid var(--verde)}
-#menuInf dl{padding:0 20px;display:grid;grid-template-columns:auto 1fr;gap:9px 18px}
+#menuInf dl{padding:0 20px;display:grid;grid-template-columns:auto 1fr;grid-gap:9px 18px}
 #menuInf dt{color:var(--suave)}#menuInf dd{margin:0;text-align:right;font-weight:600}
 #menuInf p{padding:14px 20px 4px;color:#cfdbd4;font-size:14.5px}
-#hoja{position:fixed;inset:0;background:var(--fondo);overflow:auto;padding:0 20px 32px;z-index:6}
-#hoja header{position:sticky;top:0;background:var(--fondo);display:flex;align-items:center;gap:8px;margin-left:-14px;padding:8px 0}
+#hoja{position:fixed;top:0;right:0;bottom:0;left:0;background:var(--fondo);overflow:auto;padding:0 20px 32px;z-index:6}
+#hoja header{position:sticky;top:0;background:var(--fondo);display:flex;align-items:center;margin-left:-14px;padding:8px 0}
 #hoja header button{width:48px;display:grid;place-items:center}
 #hoja h1{font-size:20px}
 #hoja h2{font-size:17px;margin:18px 0 4px}
@@ -229,7 +230,7 @@ function mover(){if(!cuadro){antes=performance.now();cuadro=requestAnimationFram
 function paso(ahora){
   cuadro=0;if(!E)return;
   const k=1-Math.exp(-Math.min(100,Math.max(8,ahora-antes))/110);antes=ahora;
-  const f=frente()??0,g=guiando()?E.guia.rumbo:null;let sigue=false;
+  const f=(frente()||0),g=guiando()?E.guia.rumbo:null;let sigue=false;
   const ir=(v,a)=>{if(a==null)return null;if(v==null)return a;const d=dif(a,v);if(Math.abs(d)<.15)return a;sigue=true;return(v+d*k+360)%360};
   vRumbo=ir(vRumbo,f);vGuia=ir(vGuia,g);
   giroTexto();dibujar();

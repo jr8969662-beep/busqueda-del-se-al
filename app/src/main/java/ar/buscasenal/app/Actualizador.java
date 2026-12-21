@@ -166,19 +166,18 @@ public final class Actualizador {
     private boolean valido() throws PackageManager.NameNotFoundException {
         if (!apk.exists()) return false;
         PackageManager pm = ctx.getPackageManager();
-        int f = Build.VERSION.SDK_INT >= 28 ? PackageManager.GET_SIGNING_CERTIFICATES : PackageManager.GET_SIGNATURES;
-        PackageInfo n = pm.getPackageArchiveInfo(apk.getPath(), f);
+        PackageInfo n = pm.getPackageArchiveInfo(apk.getPath(), 0);
         if (n == null || !ctx.getPackageName().equals(n.packageName) || numero(n) <= instalada()) return false;
-        Set<Signature> a = firmas(n);
-        if (a.isEmpty() || !a.equals(firmas(pm.getPackageInfo(ctx.getPackageName(), f)))) return false;
+        // Android 9 y 10 a veces no informan la firma de un archivo. En ese caso decide el instalador,
+        // que igual rechaza cualquier APK firmado con otra clave
+        Set<Signature> a = firmas(pm.getPackageArchiveInfo(apk.getPath(), PackageManager.GET_SIGNATURES));
+        if (!a.isEmpty() && !a.equals(firmas(pm.getPackageInfo(ctx.getPackageName(), PackageManager.GET_SIGNATURES)))) return false;
         nueva = numero(n);
         return true;
     }
 
     private static Set<Signature> firmas(PackageInfo p) {
-        Signature[] s = Build.VERSION.SDK_INT < 28 ? p.signatures
-                : p.signingInfo == null ? null : p.signingInfo.getApkContentsSigners();
-        return s == null ? new HashSet<>() : new HashSet<>(Arrays.asList(s));
+        return p == null || p.signatures == null ? new HashSet<>() : new HashSet<>(Arrays.asList(p.signatures));
     }
 
     /** Copia el APK al instalador de Android; queda listo para terminar en un instante. */
