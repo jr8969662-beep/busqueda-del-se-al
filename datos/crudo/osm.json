@@ -1,0 +1,2532 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-21T14:19:01Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 552566912,
+  "lat": -23.0718162,
+  "lon": -67.9827247,
+  "tags": {
+    "man_made": "tower",
+    "name": "holography tower"
+  }
+},
+{
+  "type": "node",
+  "id": 560098842,
+  "lat": -23.0758978,
+  "lon": -67.9799191,
+  "tags": {
+    "man_made": "tower",
+    "name": "holography tower",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 2083837688,
+  "lat": -24.7831852,
+  "lon": -65.4507156,
+  "tags": {
+    "man_made": "tower"
+  }
+},
+{
+  "type": "node",
+  "id": 2123141142,
+  "lat": -24.9732159,
+  "lon": -65.4855750,
+  "tags": {
+    "man_made": "tower"
+  }
+},
+{
+  "type": "node",
+  "id": 2245173631,
+  "lat": -23.7487609,
+  "lon": -65.4991571,
+  "tags": {
+    "man_made": "tower",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 2402410823,
+  "lat": -23.1907185,
+  "lon": -68.0069569,
+  "tags": {
+    "description": "gran campanario de piedra canteada, pegada y estucada a partir de barro y cal. De 3 cuerpos escalonados, separados por cuidadas cornisas, rematadas por una cúpula de madera de cactus.",
+    "man_made": "tower",
+    "note": "Monumento Nacional (1951)",
+    "start_date": "1744",
+    "tower:construction": "tower",
+    "tower:type": "bell_tower",
+    "wikidata": "Q42897911",
+    "wikipedia": "es:Campanario de Toconao"
+  }
+},
+{
+  "type": "node",
+  "id": 2478028101,
+  "lat": -24.5941876,
+  "lon": -67.4007459,
+  "tags": {
+    "man_made": "tower",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 2478028157,
+  "lat": -24.6224685,
+  "lon": -67.3280188,
+  "tags": {
+    "man_made": "tower",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 2572147423,
+  "lat": -26.2304136,
+  "lon": -65.2687888,
+  "tags": {
+    "communication:mobile_phone": "yes",
+    "man_made": "mast",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 2797754060,
+  "lat": -24.3047157,
+  "lon": -64.3906226,
+  "tags": {
+    "man_made": "tower",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 2801258389,
+  "lat": -24.2249232,
+  "lon": -64.8602957,
+  "tags": {
+    "communication:mobile_phone": "yes",
+    "man_made": "mast",
+    "name": "Claro",
+    "operator": "Claro",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 2801258391,
+  "lat": -24.2330329,
+  "lon": -64.8669497,
+  "tags": {
+    "communication:mobile_phone": "yes",
+    "man_made": "mast",
+    "name": "Movistar",
+    "operator": "Personal",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 2823688655,
+  "lat": -23.2442591,
+  "lon": -64.2635981,
+  "tags": {
+    "man_made": "tower",
+    "name": "Antena Telefonia"
+  }
+},
+{
+  "type": "node",
+  "id": 2868340409,
+  "lat": -23.1970897,
+  "lon": -65.2062076,
+  "tags": {
+    "man_made": "antenna",
+    "name": "antena"
+  }
+},
+{
+  "type": "node",
+  "id": 3011761297,
+  "lat": -23.9092208,
+  "lon": -65.4671319,
+  "tags": {
+    "man_made": "tower",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 3196769803,
+  "lat": -22.1897153,
+  "lon": -67.3417970,
+  "tags": {
+    "communication:mobile_phone": "yes",
+    "height": "30",
+    "man_made": "mast",
+    "tower:construction": "lattice_steel",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 3228397879,
+  "lat": -21.8586369,
+  "lon": -64.6678257,
+  "tags": {
+    "man_made": "tower",
+    "source": "bing",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 3228398000,
+  "lat": -21.8608441,
+  "lon": -64.6703750,
+  "tags": {
+    "man_made": "tower",
+    "source": "bing",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 3779571475,
+  "lat": -21.8305409,
+  "lon": -65.1816645,
+  "tags": {
+    "communication:mobile_phone": "yes",
+    "height": "15",
+    "man_made": "mast",
+    "name": "Antena",
+    "source": "bing",
+    "tower:construction": "lattice_steel",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 3801041716,
+  "lat": -22.1043862,
+  "lon": -64.6663623,
+  "tags": {
+    "communication:mobile_phone": "yes",
+    "height": "30",
+    "man_made": "mast",
+    "tower:construction": "lattice_steel",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 3801042068,
+  "lat": -22.1805326,
+  "lon": -64.6745779,
+  "tags": {
+    "communication:mobile_phone": "yes",
+    "height": "30",
+    "man_made": "mast",
+    "tower:construction": "lattice_steel",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 3801076654,
+  "lat": -21.9745657,
+  "lon": -64.6776252,
+  "tags": {
+    "man_made": "tower",
+    "source": "bing",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 4034185081,
+  "lat": -23.2021867,
+  "lon": -64.0903554,
+  "tags": {
+    "man_made": "tower",
+    "name": "Torre Fm Norte",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 4386833090,
+  "lat": -21.8084143,
+  "lon": -65.1704893,
+  "tags": {
+    "communication:mobile_phone": "yes",
+    "height": "30",
+    "man_made": "mast",
+    "name": "Antena",
+    "tower:construction": "lattice_steel",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 4549380791,
+  "lat": -23.1511305,
+  "lon": -65.7152752,
+  "tags": {
+    "man_made": "antenna",
+    "operator": "Repetidora Aguilar"
+  }
+},
+{
+  "type": "node",
+  "id": 4655144410,
+  "lat": -22.0909297,
+  "lon": -65.5992956,
+  "tags": {
+    "communication:mobile_phone": "yes",
+    "height": "15",
+    "man_made": "mast",
+    "tower:construction": "lattice_steel",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 4730053035,
+  "lat": -24.2175167,
+  "lon": -66.3169186,
+  "tags": {
+    "man_made": "mast",
+    "note": "Parabolic antenna",
+    "tower:construction": "parabol_antenna",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 4779455931,
+  "lat": -21.9649968,
+  "lon": -63.6626640,
+  "tags": {
+    "communication:mobile_phone": "yes",
+    "height": "30",
+    "man_made": "mast",
+    "tower:construction": "lattice_steel",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 4789370237,
+  "lat": -21.8737243,
+  "lon": -63.6176804,
+  "tags": {
+    "man_made": "mast"
+  }
+},
+{
+  "type": "node",
+  "id": 4886410762,
+  "lat": -24.7330610,
+  "lon": -64.6369144,
+  "tags": {
+    "man_made": "tower",
+    "tourism": "viewpoint",
+    "tower:type": "observation"
+  }
+},
+{
+  "type": "node",
+  "id": 4925151809,
+  "lat": -23.7541086,
+  "lon": -64.8535633,
+  "tags": {
+    "man_made": "tower",
+    "name": "Torre",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 4980912463,
+  "lat": -23.4641682,
+  "lon": -62.8882841,
+  "tags": {
+    "man_made": "mast"
+  }
+},
+{
+  "type": "node",
+  "id": 4980912466,
+  "lat": -23.4697843,
+  "lon": -62.8887313,
+  "tags": {
+    "man_made": "mast"
+  }
+},
+{
+  "type": "node",
+  "id": 4980948104,
+  "lat": -23.2481135,
+  "lon": -63.3395970,
+  "tags": {
+    "man_made": "mast"
+  }
+},
+{
+  "type": "node",
+  "id": 4985211969,
+  "lat": -23.3302576,
+  "lon": -64.2243567,
+  "tags": {
+    "man_made": "mast"
+  }
+},
+{
+  "type": "node",
+  "id": 4986701803,
+  "lat": -23.5578241,
+  "lon": -64.4012757,
+  "tags": {
+    "man_made": "mast"
+  }
+},
+{
+  "type": "node",
+  "id": 4986757395,
+  "lat": -23.6505640,
+  "lon": -64.4773198,
+  "tags": {
+    "man_made": "mast"
+  }
+},
+{
+  "type": "node",
+  "id": 5097074185,
+  "lat": -21.7641485,
+  "lon": -66.2380871,
+  "tags": {
+    "communication:mobile_phone": "yes",
+    "height": "15",
+    "man_made": "mast",
+    "name": "Antena",
+    "tower:construction": "lattice_steel",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 5099226783,
+  "lat": -21.9875062,
+  "lon": -64.6027694,
+  "tags": {
+    "communication:mobile_phone": "yes",
+    "height": "30",
+    "man_made": "mast",
+    "name": "Antena",
+    "tower:construction": "lattice_steel",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 5102257516,
+  "lat": -25.6212131,
+  "lon": -63.2630343,
+  "tags": {
+    "man_made": "mast"
+  }
+},
+{
+  "type": "node",
+  "id": 5102282813,
+  "lat": -26.0893231,
+  "lon": -64.3087851,
+  "tags": {
+    "man_made": "mast"
+  }
+},
+{
+  "type": "node",
+  "id": 5147492923,
+  "lat": -24.1944478,
+  "lon": -65.3079611,
+  "tags": {
+    "height": "20",
+    "man_made": "tower",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 5182759773,
+  "lat": -21.8657642,
+  "lon": -64.8218315,
+  "tags": {
+    "communication:mobile_phone": "yes",
+    "height": "30",
+    "man_made": "mast",
+    "name": "Antena",
+    "tower:construction": "lattice_steel",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 5230553684,
+  "lat": -21.9457847,
+  "lon": -66.5184483,
+  "tags": {
+    "communication:mobile_phone": "yes",
+    "height": "30",
+    "man_made": "mast",
+    "tower:construction": "lattice_steel",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 5245135918,
+  "lat": -23.2173975,
+  "lon": -64.1050182,
+  "tags": {
+    "man_made": "mast"
+  }
+},
+{
+  "type": "node",
+  "id": 5258501425,
+  "lat": -23.3938802,
+  "lon": -64.4198354,
+  "tags": {
+    "man_made": "mast"
+  }
+},
+{
+  "type": "node",
+  "id": 5258501501,
+  "lat": -23.4017203,
+  "lon": -64.4281575,
+  "tags": {
+    "man_made": "mast"
+  }
+},
+{
+  "type": "node",
+  "id": 5260976063,
+  "lat": -24.7242216,
+  "lon": -64.1995341,
+  "tags": {
+    "man_made": "mast"
+  }
+},
+{
+  "type": "node",
+  "id": 5268470819,
+  "lat": -25.3854328,
+  "lon": -64.6581825,
+  "tags": {
+    "man_made": "mast"
+  }
+},
+{
+  "type": "node",
+  "id": 5270588498,
+  "lat": -22.9101259,
+  "lon": -68.1989220,
+  "tags": {
+    "man_made": "mast"
+  }
+},
+{
+  "type": "node",
+  "id": 5314772383,
+  "lat": -22.9096256,
+  "lon": -68.1965268,
+  "tags": {
+    "man_made": "mast"
+  }
+},
+{
+  "type": "node",
+  "id": 5357552106,
+  "lat": -22.9195553,
+  "lon": -68.2077691,
+  "tags": {
+    "man_made": "mast"
+  }
+},
+{
+  "type": "node",
+  "id": 5357552107,
+  "lat": -22.9152011,
+  "lon": -68.2014875,
+  "tags": {
+    "man_made": "mast"
+  }
+},
+{
+  "type": "node",
+  "id": 5357552110,
+  "lat": -22.9150263,
+  "lon": -68.2017021,
+  "tags": {
+    "man_made": "mast"
+  }
+},
+{
+  "type": "node",
+  "id": 5359888021,
+  "lat": -22.6353944,
+  "lon": -64.3310001,
+  "tags": {
+    "communication:mobile_phone": "yes",
+    "height": "30",
+    "man_made": "mast",
+    "name": "Antena Entel El Toro",
+    "tower:construction": "lattice_steel",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 5476101245,
+  "lat": -21.7539370,
+  "lon": -67.4793980,
+  "tags": {
+    "communication:mobile_phone": "yes",
+    "height": "30",
+    "man_made": "mast",
+    "source": "DigitalGlobe",
+    "tower:construction": "lattice_steel",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 5728518514,
+  "lat": -22.7206020,
+  "lon": -64.2962627,
+  "tags": {
+    "communication:mobile_phone": "yes",
+    "height": "30",
+    "man_made": "mast",
+    "tower:construction": "lattice_steel",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 5909169426,
+  "lat": -24.7493549,
+  "lon": -65.4108113,
+  "tags": {
+    "man_made": "tower"
+  }
+},
+{
+  "type": "node",
+  "id": 5951481399,
+  "lat": -21.8812960,
+  "lon": -63.6173511,
+  "tags": {
+    "communication:mobile_phone": "yes",
+    "height": "30",
+    "man_made": "mast",
+    "name": "Antena",
+    "tower:construction": "lattice_steel",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 6119473730,
+  "lat": -25.4238808,
+  "lon": -66.2402860,
+  "tags": {
+    "man_made": "antenna"
+  }
+},
+{
+  "type": "node",
+  "id": 6119473743,
+  "lat": -25.2460595,
+  "lon": -66.4355640,
+  "tags": {
+    "man_made": "antenna"
+  }
+},
+{
+  "type": "node",
+  "id": 6175186828,
+  "lat": -24.1830327,
+  "lon": -65.3288675,
+  "tags": {
+    "communication:mobile_phone": "yes",
+    "height": "25",
+    "man_made": "tower",
+    "material": "steel",
+    "name": "Antena Ciudad Cultural",
+    "tower:construction": "guyed_lattice",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 6236675518,
+  "lat": -24.8215298,
+  "lon": -65.4197216,
+  "tags": {
+    "man_made": "mast",
+    "tower:type": "lighting"
+  }
+},
+{
+  "type": "node",
+  "id": 6236675519,
+  "lat": -24.8216150,
+  "lon": -65.4187453,
+  "tags": {
+    "man_made": "mast",
+    "tower:type": "lighting"
+  }
+},
+{
+  "type": "node",
+  "id": 6236675520,
+  "lat": -24.8202176,
+  "lon": -65.4195794,
+  "tags": {
+    "man_made": "mast",
+    "tower:type": "lighting"
+  }
+},
+{
+  "type": "node",
+  "id": 6236675521,
+  "lat": -24.8202883,
+  "lon": -65.4186085,
+  "tags": {
+    "man_made": "mast",
+    "tower:type": "lighting"
+  }
+},
+{
+  "type": "node",
+  "id": 6328751606,
+  "lat": -22.3286696,
+  "lon": -64.4964205,
+  "tags": {
+    "communication:mobile_phone": "yes",
+    "height": "30",
+    "man_made": "mast",
+    "name": "Antena",
+    "tower:construction": "lattice_steel",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 6340187332,
+  "lat": -25.4421295,
+  "lon": -66.2917632,
+  "tags": {
+    "man_made": "antenna"
+  }
+},
+{
+  "type": "node",
+  "id": 6340597732,
+  "lat": -25.1208593,
+  "lon": -66.1697723,
+  "tags": {
+    "man_made": "antenna"
+  }
+},
+{
+  "type": "node",
+  "id": 6426469204,
+  "lat": -24.2260895,
+  "lon": -66.3225225,
+  "tags": {
+    "man_made": "tower"
+  }
+},
+{
+  "type": "node",
+  "id": 6543534375,
+  "lat": -21.8407585,
+  "lon": -63.8476970,
+  "tags": {
+    "man_made": "mast",
+    "name": "Antena",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 6543534454,
+  "lat": -21.8332985,
+  "lon": -63.8446034,
+  "tags": {
+    "man_made": "mast",
+    "name": "Antena",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 6597734537,
+  "lat": -24.8093398,
+  "lon": -65.3827772,
+  "tags": {
+    "man_made": "antenna"
+  }
+},
+{
+  "type": "node",
+  "id": 6944124342,
+  "lat": -21.8366953,
+  "lon": -65.5432242,
+  "tags": {
+    "communication:mobile_phone": "yes",
+    "man_made": "mast",
+    "name": "Antena",
+    "tower:construction": "lattice_steel",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 7028548322,
+  "lat": -22.8427245,
+  "lon": -68.3247411,
+  "tags": {
+    "man_made": "antenna"
+  }
+},
+{
+  "type": "node",
+  "id": 7112843085,
+  "lat": -23.0372167,
+  "lon": -67.8256379,
+  "tags": {
+    "man_made": "tower",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 7202122083,
+  "lat": -26.2009268,
+  "lon": -64.2406836,
+  "tags": {
+    "man_made": "mast",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 7314154644,
+  "lat": -26.1434683,
+  "lon": -62.8289858,
+  "tags": {
+    "man_made": "mast",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 7370400558,
+  "lat": -26.3875152,
+  "lon": -64.5072529,
+  "tags": {
+    "man_made": "mast",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 7423929142,
+  "lat": -25.7337128,
+  "lon": -63.9963065,
+  "tags": {
+    "man_made": "mast",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 7475314467,
+  "lat": -22.0409734,
+  "lon": -63.6784045,
+  "tags": {
+    "man_made": "antenna"
+  }
+},
+{
+  "type": "node",
+  "id": 7487350081,
+  "lat": -22.0330838,
+  "lon": -63.6773814,
+  "tags": {
+    "man_made": "tower",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 7738726806,
+  "lat": -22.9197841,
+  "lon": -65.5928260,
+  "tags": {
+    "communication:mobile_phone": "yes",
+    "man_made": "mast",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 7757638460,
+  "lat": -25.7211709,
+  "lon": -63.0397654,
+  "tags": {
+    "communication:mobile_phone": "yes",
+    "man_made": "mast",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 8117599709,
+  "lat": -25.2750994,
+  "lon": -65.3903904,
+  "tags": {
+    "communication:mobile_phone": "yes",
+    "man_made": "mast",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 8429464244,
+  "lat": -26.2287057,
+  "lon": -65.3841314,
+  "tags": {
+    "man_made": "antenna"
+  }
+},
+{
+  "type": "node",
+  "id": 8495274474,
+  "lat": -26.1267325,
+  "lon": -65.0538863,
+  "tags": {
+    "communication:mobile_phone": "yes",
+    "man_made": "mast",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 8526228107,
+  "lat": -21.9706513,
+  "lon": -62.8619699,
+  "tags": {
+    "communication:mobile_phone": "yes",
+    "height": "30",
+    "man_made": "mast",
+    "name": "Antena",
+    "tower:construction": "lattice_steel",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 8557438120,
+  "lat": -25.3843168,
+  "lon": -64.7298574,
+  "tags": {
+    "man_made": "antenna"
+  }
+},
+{
+  "type": "node",
+  "id": 8567481118,
+  "lat": -21.9897182,
+  "lon": -65.1064001,
+  "tags": {
+    "communication:mobile_phone": "yes",
+    "height": "30",
+    "man_made": "mast",
+    "name": "Antena",
+    "tower:construction": "lattice_steel",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 8613826143,
+  "lat": -25.8846898,
+  "lon": -62.6530958,
+  "tags": {
+    "man_made": "antenna"
+  }
+},
+{
+  "type": "node",
+  "id": 8917257713,
+  "lat": -22.2232735,
+  "lon": -63.9381512,
+  "tags": {
+    "man_made": "antenna"
+  }
+},
+{
+  "type": "node",
+  "id": 8917272835,
+  "lat": -22.3673021,
+  "lon": -63.9983822,
+  "tags": {
+    "man_made": "antenna"
+  }
+},
+{
+  "type": "node",
+  "id": 8918124196,
+  "lat": -22.0784122,
+  "lon": -63.5851228,
+  "tags": {
+    "man_made": "antenna"
+  }
+},
+{
+  "type": "node",
+  "id": 8929221475,
+  "lat": -22.9489166,
+  "lon": -63.8563853,
+  "tags": {
+    "man_made": "antenna"
+  }
+},
+{
+  "type": "node",
+  "id": 8940084939,
+  "lat": -23.1304126,
+  "lon": -65.0712571,
+  "tags": {
+    "man_made": "antenna"
+  }
+},
+{
+  "type": "node",
+  "id": 8946950839,
+  "lat": -23.5978616,
+  "lon": -64.4962934,
+  "tags": {
+    "man_made": "antenna"
+  }
+},
+{
+  "type": "node",
+  "id": 9082946413,
+  "lat": -26.0321001,
+  "lon": -65.8705661,
+  "tags": {
+    "man_made": "antenna"
+  }
+},
+{
+  "type": "node",
+  "id": 9084911317,
+  "lat": -24.8238303,
+  "lon": -65.4096687,
+  "tags": {
+    "man_made": "antenna"
+  }
+},
+{
+  "type": "node",
+  "id": 9089918635,
+  "lat": -22.9488845,
+  "lon": -63.8562767,
+  "tags": {
+    "man_made": "antenna"
+  }
+},
+{
+  "type": "node",
+  "id": 9091998329,
+  "lat": -24.4767472,
+  "lon": -65.0737730,
+  "tags": {
+    "man_made": "antenna"
+  }
+},
+{
+  "type": "node",
+  "id": 9313015505,
+  "lat": -22.1202796,
+  "lon": -65.6005910,
+  "tags": {
+    "man_made": "antenna"
+  }
+},
+{
+  "type": "node",
+  "id": 9477516169,
+  "lat": -23.1826030,
+  "lon": -68.0024958,
+  "tags": {
+    "man_made": "tower",
+    "tower:construction": "lattice",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 9631640476,
+  "lat": -21.7464830,
+  "lon": -64.7378697,
+  "tags": {
+    "communication:mobile_phone": "yes",
+    "height": "30",
+    "man_made": "mast",
+    "name": "Antena",
+    "tower:construction": "lattice_steel",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 9661264237,
+  "lat": -22.0077010,
+  "lon": -68.0116114,
+  "tags": {
+    "communication:mobile": "yes",
+    "communication:mobile_phone": "yes",
+    "height": "30",
+    "man_made": "mast",
+    "tower:construction": "lattice_steel",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 9661282931,
+  "lat": -22.0013150,
+  "lon": -68.0160975,
+  "tags": {
+    "man_made": "tower",
+    "tower:construction": "guyed_lattice",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 10040908493,
+  "lat": -24.5440953,
+  "lon": -62.2262978,
+  "tags": {
+    "man_made": "mast",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 10068756319,
+  "lat": -22.2358424,
+  "lon": -63.6973729,
+  "tags": {
+    "communication:mobile_phone": "yes",
+    "man_made": "tower",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 10068756320,
+  "lat": -22.2353745,
+  "lon": -63.6973933,
+  "tags": {
+    "man_made": "antenna"
+  }
+},
+{
+  "type": "node",
+  "id": 10184667860,
+  "lat": -22.0070477,
+  "lon": -68.0123639,
+  "tags": {
+    "communication:radio": "yes",
+    "man_made": "mast",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 10184832670,
+  "lat": -22.1757822,
+  "lon": -67.8195782,
+  "tags": {
+    "communication:mobile_phone": "yes",
+    "communication:radio": "yes",
+    "man_made": "mast",
+    "tower:construction": "lattice_steel",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 10208320848,
+  "lat": -21.7459248,
+  "lon": -67.4722797,
+  "tags": {
+    "communication:mobile_phone": "yes",
+    "height": "30",
+    "man_made": "mast",
+    "name": "Antena",
+    "tower:construction": "lattice_steel",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 10215328434,
+  "lat": -22.1963428,
+  "lon": -67.8350978,
+  "tags": {
+    "communication:mobile_phone": "yes",
+    "height": "30",
+    "man_made": "mast",
+    "tower:construction": "lattice_steel",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 10270445533,
+  "lat": -22.2304571,
+  "lon": -67.3592327,
+  "tags": {
+    "communication:mobile_phone": "yes",
+    "height": "30",
+    "man_made": "mast",
+    "tower:construction": "lattice_steel",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 10581889415,
+  "lat": -22.0226408,
+  "lon": -66.7826166,
+  "tags": {
+    "communication:mobile_phone": "yes",
+    "height": "30",
+    "man_made": "mast",
+    "name": "Antena",
+    "tower:construction": "lattice_steel",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 10608797040,
+  "lat": -23.8231369,
+  "lon": -64.0628994,
+  "tags": {
+    "man_made": "antenna"
+  }
+},
+{
+  "type": "node",
+  "id": 10616100111,
+  "lat": -25.2523098,
+  "lon": -64.4031899,
+  "tags": {
+    "man_made": "antenna"
+  }
+},
+{
+  "type": "node",
+  "id": 10616100112,
+  "lat": -25.2526968,
+  "lon": -64.4002676,
+  "tags": {
+    "man_made": "antenna"
+  }
+},
+{
+  "type": "node",
+  "id": 10616100113,
+  "lat": -25.2526070,
+  "lon": -64.4016436,
+  "tags": {
+    "man_made": "antenna"
+  }
+},
+{
+  "type": "node",
+  "id": 10648678175,
+  "lat": -25.6108662,
+  "lon": -63.2845491,
+  "tags": {
+    "man_made": "antenna"
+  }
+},
+{
+  "type": "node",
+  "id": 10676715474,
+  "lat": -25.8479851,
+  "lon": -62.8161496,
+  "tags": {
+    "man_made": "antenna"
+  }
+},
+{
+  "type": "node",
+  "id": 10707707736,
+  "lat": -23.9632304,
+  "lon": -63.2016394,
+  "tags": {
+    "man_made": "tower"
+  }
+},
+{
+  "type": "node",
+  "id": 10866089967,
+  "lat": -23.5845561,
+  "lon": -65.3888479,
+  "tags": {
+    "communication:mobile_phone": "yes",
+    "man_made": "mast",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 10866089968,
+  "lat": -23.5844251,
+  "lon": -65.3893745,
+  "tags": {
+    "communication:mobile_phone": "yes",
+    "man_made": "mast",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 10866089969,
+  "lat": -23.5847871,
+  "lon": -65.3898749,
+  "tags": {
+    "communication:mobile_phone": "yes",
+    "man_made": "mast",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 10981608765,
+  "lat": -25.2597680,
+  "lon": -66.1060340,
+  "tags": {
+    "man_made": "mast",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 10985412829,
+  "lat": -26.0597664,
+  "lon": -67.4086113,
+  "tags": {
+    "communication:mobile_phone": "yes",
+    "man_made": "mast",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 11005653635,
+  "lat": -24.0329239,
+  "lon": -65.4309200,
+  "tags": {
+    "man_made": "tower",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 11074538939,
+  "lat": -22.0925164,
+  "lon": -65.5856711,
+  "tags": {
+    "communication:mobile_phone": "yes",
+    "height": "30",
+    "man_made": "tower",
+    "tower:construction": "lattice",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 11074538940,
+  "lat": -22.0723065,
+  "lon": -65.5990061,
+  "tags": {
+    "communication:mobile_phone": "yes",
+    "height": "30",
+    "man_made": "tower",
+    "tower:construction": "lattice",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 11088293628,
+  "lat": -25.3292982,
+  "lon": -64.0229286,
+  "tags": {
+    "communication:mobile_phone": "yes",
+    "man_made": "mast",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 11091491572,
+  "lat": -25.2387471,
+  "lon": -64.0441108,
+  "tags": {
+    "communication:mobile_phone": "yes",
+    "man_made": "mast",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 11091491573,
+  "lat": -25.2380134,
+  "lon": -64.0438762,
+  "tags": {
+    "communication:mobile_phone": "yes",
+    "man_made": "mast",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 11094398336,
+  "lat": -25.3793056,
+  "lon": -64.6525526,
+  "tags": {
+    "communication:mobile_phone": "yes",
+    "man_made": "mast",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 11175808567,
+  "lat": -26.3812555,
+  "lon": -64.6831531,
+  "tags": {
+    "communication:mobile_phone": "yes",
+    "man_made": "mast",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 11244603638,
+  "lat": -26.0179242,
+  "lon": -62.3309651,
+  "tags": {
+    "communication:mobile_phone": "yes",
+    "man_made": "mast",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 11244603639,
+  "lat": -26.0210259,
+  "lon": -62.3280728,
+  "tags": {
+    "communication:mobile_phone": "yes",
+    "man_made": "mast",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 11249031129,
+  "lat": -25.6123329,
+  "lon": -63.2717699,
+  "tags": {
+    "communication:mobile_phone": "yes",
+    "man_made": "mast",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 11265602644,
+  "lat": -24.2721894,
+  "lon": -64.7604829,
+  "tags": {
+    "communication:mobile_phone": "yes",
+    "man_made": "mast",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 11501075254,
+  "lat": -22.6265443,
+  "lon": -64.4309440,
+  "tags": {
+    "communication:mobile_phone": "yes",
+    "height": "30",
+    "man_made": "mast",
+    "name": "Antena",
+    "tower:construction": "lattice_steel",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 11514238081,
+  "lat": -24.3100826,
+  "lon": -64.6622527,
+  "tags": {
+    "communication:mobile_phone": "yes",
+    "man_made": "mast",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 11514238082,
+  "lat": -24.3094079,
+  "lon": -64.6627409,
+  "tags": {
+    "communication:mobile_phone": "yes",
+    "man_made": "mast",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 11554066662,
+  "lat": -25.2768139,
+  "lon": -64.3793128,
+  "tags": {
+    "man_made": "mast"
+  }
+},
+{
+  "type": "node",
+  "id": 11796221918,
+  "lat": -24.8624458,
+  "lon": -65.4628645,
+  "tags": {
+    "communication:mobile_phone": "yes",
+    "man_made": "mast",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 11808143240,
+  "lat": -24.8147994,
+  "lon": -65.3793552,
+  "tags": {
+    "communication:mobile_phone": "yes",
+    "man_made": "mast",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 11826447770,
+  "lat": -24.7827944,
+  "lon": -65.4511192,
+  "tags": {
+    "communication:mobile_phone": "yes",
+    "man_made": "mast",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 11826447771,
+  "lat": -24.7830642,
+  "lon": -65.4509234,
+  "tags": {
+    "communication:mobile_phone": "yes",
+    "man_made": "mast",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 11833863420,
+  "lat": -24.8070475,
+  "lon": -65.4480017,
+  "tags": {
+    "communication:mobile_phone": "yes",
+    "man_made": "mast",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 11834378803,
+  "lat": -21.7055408,
+  "lon": -67.2276710,
+  "tags": {
+    "communication:mobile_phone": "yes",
+    "height": "30",
+    "man_made": "mast",
+    "name": "Antena",
+    "tower:construction": "lattice_steel",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 11839043045,
+  "lat": -24.2103536,
+  "lon": -66.3220207,
+  "tags": {
+    "communication:mobile_phone": "yes",
+    "man_made": "mast",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 11845298486,
+  "lat": -21.8175679,
+  "lon": -66.7408411,
+  "tags": {
+    "height": "15",
+    "man_made": "tower",
+    "tower:construction": "brick",
+    "tower:type": "bell_tower"
+  }
+},
+{
+  "type": "node",
+  "id": 11889879442,
+  "lat": -22.0689746,
+  "lon": -64.8712134,
+  "tags": {
+    "communication:mobile_phone": "yes",
+    "height": "30",
+    "man_made": "mast",
+    "name": "Antena",
+    "tower:construction": "lattice_steel",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 12033667289,
+  "lat": -22.6942800,
+  "lon": -68.4002982,
+  "tags": {
+    "man_made": "tower",
+    "tower:construction": "lattice",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 12033667290,
+  "lat": -22.6924933,
+  "lon": -68.3988507,
+  "tags": {
+    "man_made": "tower",
+    "tower:construction": "dome",
+    "tower:type": "radar",
+    "website": "https://www.dgac.gob.cl/transmision-ceremonia-inauguracion-primera-estacion-radar-del-mundo-100-alimentada-por-energia-solar-en-calama/"
+  }
+},
+{
+  "type": "node",
+  "id": 12071978718,
+  "lat": -24.6613514,
+  "lon": -65.0676232,
+  "tags": {
+    "communication:mobile_phone": "yes",
+    "man_made": "mast",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 12277799249,
+  "lat": -22.0090035,
+  "lon": -63.6860989,
+  "tags": {
+    "communication:mobile_phone": "yes",
+    "man_made": "tower",
+    "tower:construction": "lattice",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 12434180335,
+  "lat": -24.2321839,
+  "lon": -65.2584570,
+  "tags": {
+    "communication:mobile_phone": "yes",
+    "man_made": "mast",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 12437049086,
+  "lat": -24.2626913,
+  "lon": -65.2222667,
+  "tags": {
+    "communication:mobile_phone": "yes",
+    "man_made": "mast",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 12448613303,
+  "lat": -25.8111343,
+  "lon": -62.8209212,
+  "tags": {
+    "communication:mobile_phone": "yes",
+    "man_made": "mast",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 12448613304,
+  "lat": -25.8113028,
+  "lon": -62.8209666,
+  "tags": {
+    "communication:mobile_phone": "yes",
+    "man_made": "mast",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 12473119175,
+  "lat": -21.7129819,
+  "lon": -66.1460260,
+  "tags": {
+    "communication:mobile_phone": "yes",
+    "height": "30",
+    "man_made": "mast",
+    "name": "Antena",
+    "tower:construction": "lattice_steel",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 12547837647,
+  "lat": -21.8795332,
+  "lon": -63.7795534,
+  "tags": {
+    "communication:mobile_phone": "yes",
+    "height": "30",
+    "man_made": "mast",
+    "name": "Antena Entel Loma Alta - Carapari",
+    "operator": "Entel S.A.",
+    "tower:construction": "lattice_steel",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 12574602485,
+  "lat": -26.3673687,
+  "lon": -65.9565516,
+  "tags": {
+    "communication:mobile_phone": "yes",
+    "man_made": "mast",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 12749225931,
+  "lat": -22.2878774,
+  "lon": -65.6803183,
+  "tags": {
+    "man_made": "antenna"
+  }
+},
+{
+  "type": "node",
+  "id": 12887858194,
+  "lat": -22.0265212,
+  "lon": -68.0666923,
+  "tags": {
+    "man_made": "mast",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 13093705228,
+  "lat": -25.4652758,
+  "lon": -65.5662909,
+  "tags": {
+    "man_made": "antenna"
+  }
+},
+{
+  "type": "node",
+  "id": 13100911735,
+  "lat": -24.1902571,
+  "lon": -65.3216991,
+  "tags": {
+    "communication:mobile_phone": "yes",
+    "man_made": "mast",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 13100911736,
+  "lat": -24.1864799,
+  "lon": -65.3339743,
+  "tags": {
+    "communication:mobile_phone": "yes",
+    "man_made": "mast",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 13100911739,
+  "lat": -24.1791721,
+  "lon": -65.3280358,
+  "tags": {
+    "communication:mobile_phone": "yes",
+    "man_made": "mast",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 13173366920,
+  "lat": -23.8542585,
+  "lon": -65.4666741,
+  "tags": {
+    "communication:mobile_phone": "yes",
+    "man_made": "mast",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 13173366921,
+  "lat": -23.8500877,
+  "lon": -65.4655577,
+  "tags": {
+    "communication:mobile_phone": "yes",
+    "man_made": "mast",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 13184409721,
+  "lat": -26.1812368,
+  "lon": -65.9413279,
+  "tags": {
+    "communication:mobile_phone": "yes",
+    "man_made": "mast",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 13295446732,
+  "lat": -24.2511689,
+  "lon": -64.8847502,
+  "tags": {
+    "communication:mobile_phone": "yes",
+    "man_made": "antenna",
+    "operator": "Claro"
+  }
+},
+{
+  "type": "node",
+  "id": 13295446733,
+  "lat": -24.2513541,
+  "lon": -64.8849464,
+  "tags": {
+    "communication:mobile_phone": "yes",
+    "man_made": "antenna",
+    "operator": "Personal"
+  }
+},
+{
+  "type": "node",
+  "id": 13390064221,
+  "lat": -22.7479313,
+  "lon": -68.4039956,
+  "tags": {
+    "man_made": "mast",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 13545008311,
+  "lat": -24.9640812,
+  "lon": -65.4900907,
+  "tags": {
+    "communication:mobile_phone": "yes",
+    "man_made": "mast",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 13568674347,
+  "lat": -21.7416905,
+  "lon": -62.9587125,
+  "tags": {
+    "communication:mobile_phone": "yes",
+    "height": "30",
+    "man_made": "mast",
+    "name": "Antena",
+    "tower:construction": "lattice_steel",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 13568956799,
+  "lat": -21.8262205,
+  "lon": -62.9168002,
+  "tags": {
+    "communication:mobile_phone": "yes",
+    "height": "3",
+    "man_made": "mast",
+    "tower:construction": "lattice_steel",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 13569937391,
+  "lat": -22.0785769,
+  "lon": -65.6041783,
+  "tags": {
+    "communication:mobile_phone": "yes",
+    "man_made": "tower",
+    "tower:construction": "lattice",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 13569937392,
+  "lat": -22.0790980,
+  "lon": -65.6030024,
+  "tags": {
+    "communication:mobile_phone": "yes",
+    "man_made": "tower",
+    "tower:construction": "lattice",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 13569937401,
+  "lat": -22.0873986,
+  "lon": -65.6040859,
+  "tags": {
+    "communication:mobile_phone": "yes",
+    "man_made": "tower",
+    "tower:construction": "lattice",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 13689193028,
+  "lat": -22.0935819,
+  "lon": -65.5889037,
+  "tags": {
+    "man_made": "tower",
+    "tower:construction": "tower",
+    "tower:type": "watchtower"
+  }
+},
+{
+  "type": "node",
+  "id": 13689193029,
+  "lat": -22.0933255,
+  "lon": -65.5882805,
+  "tags": {
+    "man_made": "tower",
+    "tower:construction": "tower",
+    "tower:type": "watchtower"
+  }
+},
+{
+  "type": "node",
+  "id": 13689193030,
+  "lat": -22.0938304,
+  "lon": -65.5880290,
+  "tags": {
+    "man_made": "tower",
+    "tower:construction": "tower",
+    "tower:type": "watchtower"
+  }
+},
+{
+  "type": "node",
+  "id": 13689193031,
+  "lat": -22.0940842,
+  "lon": -65.5886606,
+  "tags": {
+    "man_made": "tower",
+    "tower:construction": "tower",
+    "tower:type": "watchtower"
+  }
+},
+{
+  "type": "node",
+  "id": 13691869520,
+  "lat": -22.0906290,
+  "lon": -65.6082315,
+  "tags": {
+    "communication:mobile_phone": "yes",
+    "man_made": "tower",
+    "tower:construction": "lattice",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 13698350650,
+  "lat": -23.9440508,
+  "lon": -64.8038017,
+  "tags": {
+    "communication:mobile_phone": "yes",
+    "man_made": "mast",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 13699029281,
+  "lat": -22.0785355,
+  "lon": -65.6092254,
+  "tags": {
+    "communication:mobile_phone": "yes",
+    "man_made": "tower",
+    "tower:construction": "lattice",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 13986538940,
+  "lat": -22.0561766,
+  "lon": -65.5913162,
+  "tags": {
+    "communication:mobile_phone": "yes",
+    "man_made": "tower",
+    "tower:construction": "lattice",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 14004161691,
+  "lat": -21.9136108,
+  "lon": -63.8426003,
+  "tags": {
+    "man_made": "mast",
+    "tower:construction": "freestanding",
+    "tower:type": "lighting"
+  }
+},
+{
+  "type": "node",
+  "id": 14004161692,
+  "lat": -21.9124425,
+  "lon": -63.8451646,
+  "tags": {
+    "man_made": "mast",
+    "tower:construction": "freestanding",
+    "tower:type": "lighting"
+  }
+},
+{
+  "type": "node",
+  "id": 14099353821,
+  "lat": -21.9191261,
+  "lon": -65.7784583,
+  "tags": {
+    "man_made": "antenna"
+  }
+},
+{
+  "type": "node",
+  "id": 14099353826,
+  "lat": -21.9453692,
+  "lon": -65.7411227,
+  "tags": {
+    "man_made": "antenna"
+  }
+},
+{
+  "type": "node",
+  "id": 14426944920,
+  "lat": -25.1117257,
+  "lon": -64.1392946,
+  "tags": {
+    "communication:mobile_phone": "yes",
+    "man_made": "mast",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 14426944921,
+  "lat": -25.1132674,
+  "lon": -64.1317949,
+  "tags": {
+    "communication:mobile_phone": "yes",
+    "man_made": "mast",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 14426965205,
+  "lat": -25.4595237,
+  "lon": -63.7760052,
+  "tags": {
+    "communication:mobile_phone": "yes",
+    "man_made": "mast",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 14426965219,
+  "lat": -25.4582448,
+  "lon": -63.7846829,
+  "tags": {
+    "communication:mobile_phone": "yes",
+    "man_made": "mast",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 14426992921,
+  "lat": -24.7067222,
+  "lon": -65.0326813,
+  "tags": {
+    "communication:mobile_phone": "yes",
+    "man_made": "mast",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 14483653254,
+  "lat": -23.8134131,
+  "lon": -64.7880530,
+  "tags": {
+    "man_made": "mast"
+  }
+},
+{
+  "type": "node",
+  "id": 14498778116,
+  "lat": -24.1760264,
+  "lon": -64.6747149,
+  "tags": {
+    "communication:mobile_phone": "yes",
+    "man_made": "mast",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "way",
+  "id": 250961753,
+  "center": {
+    "lat": -26.2209883,
+    "lon": -65.2728618
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "tower"
+  }
+},
+{
+  "type": "way",
+  "id": 250982871,
+  "center": {
+    "lat": -26.2303389,
+    "lon": -65.2830286
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "tower"
+  }
+},
+{
+  "type": "way",
+  "id": 264535652,
+  "center": {
+    "lat": -24.2249155,
+    "lon": -64.8602674
+  },
+  "tags": {
+    "man_made": "tower",
+    "name": "Claro",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "way",
+  "id": 288723543,
+  "center": {
+    "lat": -24.1854824,
+    "lon": -65.2994886
+  },
+  "tags": {
+    "man_made": "tower",
+    "name": "Glorieta",
+    "tower:type": "observation"
+  }
+},
+{
+  "type": "way",
+  "id": 437109126,
+  "center": {
+    "lat": -24.1940764,
+    "lon": -65.2949818
+  },
+  "tags": {
+    "access": "no",
+    "building": "yes",
+    "layer": "1",
+    "man_made": "tower",
+    "tower:type": "watchtower"
+  }
+},
+{
+  "type": "way",
+  "id": 437109127,
+  "center": {
+    "lat": -24.1929358,
+    "lon": -65.2939961
+  },
+  "tags": {
+    "access": "no",
+    "building": "yes",
+    "layer": "1",
+    "man_made": "tower",
+    "tower:type": "watchtower"
+  }
+},
+{
+  "type": "way",
+  "id": 437109128,
+  "center": {
+    "lat": -24.1929272,
+    "lon": -65.2940684
+  },
+  "tags": {
+    "access": "no",
+    "building": "yes",
+    "layer": "1",
+    "man_made": "tower",
+    "tower:type": "watchtower"
+  }
+},
+{
+  "type": "way",
+  "id": 437109129,
+  "center": {
+    "lat": -24.1944581,
+    "lon": -65.2937412
+  },
+  "tags": {
+    "access": "no",
+    "building": "yes",
+    "layer": "1",
+    "man_made": "tower",
+    "tower:type": "watchtower"
+  }
+},
+{
+  "type": "way",
+  "id": 437109130,
+  "center": {
+    "lat": -24.1940117,
+    "lon": -65.2935280
+  },
+  "tags": {
+    "access": "no",
+    "building": "yes",
+    "layer": "1",
+    "man_made": "tower",
+    "tower:type": "watchtower"
+  }
+},
+{
+  "type": "way",
+  "id": 437109131,
+  "center": {
+    "lat": -24.1943476,
+    "lon": -65.2943793
+  },
+  "tags": {
+    "access": "no",
+    "building": "yes",
+    "layer": "1",
+    "man_made": "tower",
+    "tower:type": "watchtower"
+  }
+},
+{
+  "type": "way",
+  "id": 437109132,
+  "center": {
+    "lat": -24.1935898,
+    "lon": -65.2948617
+  },
+  "tags": {
+    "access": "no",
+    "building": "yes",
+    "layer": "1",
+    "man_made": "tower",
+    "tower:type": "watchtower"
+  }
+},
+{
+  "type": "way",
+  "id": 438075401,
+  "center": {
+    "lat": -24.1834022,
+    "lon": -65.2995069
+  },
+  "tags": {
+    "building:part": "yes",
+    "description": "Torre antigua Paseo de los Artesanos",
+    "height": "8.40",
+    "historic": "yes",
+    "man_made": "tower",
+    "name": "Torre antigua Paseo de los Artesanos",
+    "roof:height": "3.11",
+    "roof:shape": "pyramidal",
+    "tower:type": "observation"
+  }
+},
+{
+  "type": "way",
+  "id": 473923568,
+  "center": {
+    "lat": -24.2509564,
+    "lon": -65.2240756
+  },
+  "tags": {
+    "height": "25",
+    "man_made": "tower",
+    "operator": "Telecom",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "way",
+  "id": 678825719,
+  "center": {
+    "lat": -24.8408736,
+    "lon": -65.4790318
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "tower",
+    "tower:type": "radar"
+  }
+},
+{
+  "type": "way",
+  "id": 847329188,
+  "center": {
+    "lat": -22.5173688,
+    "lon": -63.8048310
+  },
+  "tags": {
+    "building": "yes",
+    "building:levels": "4",
+    "man_made": "tower",
+    "tower:type": "bell_tower"
+  }
+},
+{
+  "type": "way",
+  "id": 899104179,
+  "center": {
+    "lat": -24.8086310,
+    "lon": -65.4034333
+  },
+  "tags": {
+    "building": "yes",
+    "building:colour": "yellow",
+    "building:levels": "6",
+    "building:material": "brick",
+    "height": "35",
+    "man_made": "tower",
+    "roof:levels": "1",
+    "roof:shape": "pyramidal",
+    "tower:construction": "tower",
+    "tower:type": "bell_tower"
+  }
+},
+{
+  "type": "way",
+  "id": 907565400,
+  "center": {
+    "lat": -24.8063019,
+    "lon": -65.4038269
+  },
+  "tags": {
+    "building": "church",
+    "height": "28",
+    "man_made": "tower",
+    "tower:construction": "tower",
+    "tower:type": "bell_tower"
+  }
+},
+{
+  "type": "way",
+  "id": 947062098,
+  "center": {
+    "lat": -22.6170336,
+    "lon": -63.7957235
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "tower",
+    "tower:type": "observation"
+  }
+},
+{
+  "type": "way",
+  "id": 1071704992,
+  "center": {
+    "lat": -24.3871167,
+    "lon": -65.0936420
+  },
+  "tags": {
+    "aeroway": "tower",
+    "height": "37.33",
+    "man_made": "tower",
+    "service": "aircraft_control"
+  }
+},
+{
+  "type": "way",
+  "id": 1125680997,
+  "center": {
+    "lat": -21.8580739,
+    "lon": -68.1513844
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "tower",
+    "nature": "dry_cooling",
+    "tower:type": "cooling"
+  }
+},
+{
+  "type": "way",
+  "id": 1125680998,
+  "center": {
+    "lat": -21.8561300,
+    "lon": -68.1487974
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "tower",
+    "nature": "dry_cooling",
+    "tower:type": "cooling"
+  }
+},
+{
+  "type": "way",
+  "id": 1184819373,
+  "center": {
+    "lat": -24.0329695,
+    "lon": -65.4309291
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "tower",
+    "tower:construction": "antena_de_comunicacion",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "way",
+  "id": 1233205122,
+  "center": {
+    "lat": -24.3757461,
+    "lon": -65.1149633
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "tower"
+  }
+},
+{
+  "type": "way",
+  "id": 1381804917,
+  "center": {
+    "lat": -23.5856510,
+    "lon": -65.3924077
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "tower",
+    "tower:type": "cooling"
+  }
+}
+
+  ]
+}
