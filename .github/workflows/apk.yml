@@ -45,4 +45,6 @@ jobs:
           cp app/build/outputs/apk/release/app-release.apk BuscaSenal.apk
           gh release view apk >/dev/null 2>&1 || gh release create apk --title "Busca Señal" --notes "" --latest
           gh release upload apk BuscaSenal.apk --clobber
+          echo "$N" > version.txt
+          gh release upload apk version.txt --clobber
           gh release edit apk --title "Busca Señal v$N" --notes "Versión **$N**. Bajá BuscaSenal.apk y abrilo en el teléfono."

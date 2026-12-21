@@ -1,6 +1,6 @@
 # Busca Señal
 
-App Android que, cuando no hay señal de celular, calcula a qué lugar cercano conviene ir y te guía con una brújula. Funciona sin internet y solo trabaja mientras está abierta. Zona con datos: Salta y Jujuy.
+App Android que, cuando no hay señal de celular, calcula a qué lugar cercano conviene ir y te guía con una brújula. Busca sin internet y solo trabaja mientras está abierta; con Wi-Fi se actualiza sola. Zona con datos: Salta y Jujuy.
 
 **Descargar:** [BuscaSenal.apk](https://github.com/jr8969662-beep/busqueda-del-se-al/releases/download/apk/BuscaSenal.apk) (Android 8 o más nuevo)
 
@@ -24,6 +24,7 @@ Es una estimación, no una garantía: muchas antenas son datos de 2015, su posic
 
 ## Para seguir trabajándola
 
+- Se actualiza sola: al abrirla con Wi-Fi compara su número con `version.txt` del enlace de descarga, baja el APK y lo instala al salir (`Actualizador.java`).
 - Cada cambio en `main` prueba los cálculos, arma el APK y lo deja en el enlace de descarga. Se instala encima del anterior.
 - Pantalla: `app/src/main/assets/index.html`. Cálculos: `Buscador.java`, `Terreno.java`, `Filtro.java`, `Rastro.java`, con sus pruebas en `pruebas/`.
 - La clave de firma (`app/debug.keystore`) está en el repositorio, así que es pública. Antes de repartir la app a mucha gente conviene cambiarla por una privada.
