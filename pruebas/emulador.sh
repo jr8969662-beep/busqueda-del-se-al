@@ -22,3 +22,5 @@ if [ $1 -lt 31 ]; then tocar Instalar 940 500; sleep 14; foto 4b-confirma; tocar
 adb shell input keyevent HOME; sleep 20; foto 5-salio; echo "DESPUES $(ver)"
 adb shell am start -n $A/.MainActivity; sleep 5; foto 6-vuelve
 adb logcat -d | grep -E "BuscaSenal|AndroidRuntime|FATAL|chromium.*(Error|error)" | tail -40
+adb logcat -d | grep -E "ANR in|Reason:|Load:|Blocked in|WATCHDOG" | tail -20
+adb logcat -d | grep -E "PackageInstaller|INSTALL_FAILED|PackageManager.*buscasenal" | tail -15
