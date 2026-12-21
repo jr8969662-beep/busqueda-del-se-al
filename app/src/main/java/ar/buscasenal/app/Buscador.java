@@ -63,6 +63,8 @@ public final class Buscador {
         }
     }
 
+    public void agregarRelieve(java.nio.ByteBuffer b) { t.agregar(b); }
+
     public int cantidad() { return todas.size(); }
 
     /** empresa: C, M, P o "" si no se conoce. sinSenal: lugares {lat, lon} donde ya se midió que no hay. */
@@ -103,6 +105,7 @@ public final class Buscador {
             int max = 0;
             for (int i = -1; i <= 1; i++) for (int j = -1; j <= 1; j++)
                 max = Math.max(max, t.altura((int) a.x + i, (int) a.y + j));
+            if (t.altura((int) a.x, (int) a.y) == Terreno.FALTA) continue; // del otro lado de un paquete que falta
             a.cima = max + 30;
             r.add(a);
             if (r.size() == 30) break;

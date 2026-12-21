@@ -26,10 +26,10 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:ro
 #graf{width:64px;height:28px;flex:none}
 #menuBtn{width:48px;display:flex;align-items:center;justify-content:center;flex:none}
 #estado{display:flex;border-top:1px solid var(--linea);border-bottom:1px solid var(--linea)}
-#estado button{flex:1;min-width:0;text-align:left;padding:5px 8px 6px 16px;min-height:50px}
+#estado button{flex:1;min-width:0;text-align:left;padding:5px 4px 6px 12px;min-height:50px}
 #estado button+button{border-left:1px solid var(--linea)}
 #estado small{display:block;color:var(--suave);font-size:12.5px}
-#estado b{font-size:15px;font-weight:600;white-space:nowrap}
+#estado b{font-size:14px;font-weight:600;white-space:nowrap}
 #estado b::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px;background:var(--c,var(--suave))}
 #aviso{padding:8px 16px;background:#3b2d12;color:#ffe2a8;font-size:14px;display:flex;align-items:center}
 #aviso span{flex:1}
@@ -88,6 +88,7 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:ro
 <div id="estado">
   <button id="gpsBtn"><small>GPS</small><b id="gps">Buscando</b></button>
   <button id="bruBtn"><small>Brújula</small><b id="bru">Buscando</b></button>
+  <button id="mapBtn"><small>Sin internet</small><b id="map">Buscando</b></button>
 </div>
 <div id="aviso" hidden><span></span><button></button></div>
 <main id="zona">
@@ -111,10 +112,12 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:ro
   <h2>Abrila y listo</h2>
   <p>Cuando no hay señal, la app busca sola a qué lugar cercano conviene ir. Girá hasta que la flecha apunte hacia arriba y se ponga verde, y caminá.</p>
   <h2>De dónde salen los lugares</h2>
-  <p><b>Calculado:</b> usa las antenas conocidas de tu empresa y los cerros que hay en el medio, dentro de Salta y Jujuy. Es una estimación: por eso dice si la probabilidad es alta, media o baja.</p>
+  <p><b>Calculado:</b> usa las antenas conocidas de tu empresa y los cerros que hay en el medio. Es una estimación: por eso dice si la probabilidad es alta, media o baja.</p>
   <p><b>Ya tuviste señal:</b> este teléfono midió señal ahí con la app abierta. Es lo más confiable.</p>
   <p><b>Localidad:</b> un pueblo que figura con 3G o 4G en los datos de ENACOM. No dice de qué empresa.</p>
   <p>Si llegás y no hay señal, esperá unos segundos: la app descarta ese lugar y propone otro.</p>
+  <h2>Sin internet, en todo el país</h2>
+  <p>Las antenas y localidades de Argentina ya vienen en la app, y también el relieve de Salta y Jujuy. El del resto del país (unos 106 MB) se baja solo al abrirla con Wi-Fi. Arriba, en «Sin internet», ves cómo va.</p>
   <h2>Ojo con el terreno</h2>
   <p>La flecha marca en línea recta. La app no conoce ríos, barrancos, alambrados ni sendas: elegí vos por dónde pasar.</p>
   <h2>La brújula</h2>
@@ -124,7 +127,7 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:ro
   <h2>Privacidad</h2>
   <p>La app solo trabaja mientras está abierta. Tu ubicación y los lugares que mide quedan en este teléfono.</p>
   <h2>Actualizaciones</h2>
-  <p>Internet se usa solo para esto: al abrirla con Wi-Fi, baja la versión nueva y la instala cuando salís. En Android 11 o anterior te pide confirmar. Sin Wi-Fi sigue andando con la versión que tenés.</p>
+  <p>Internet se usa solo para bajar relieve y versiones nuevas. Al abrirla con Wi-Fi, baja la versión nueva y la instala cuando salís. En Android 11 o anterior te pide confirmar. Sin Wi-Fi sigue andando con la versión que tenés.</p>
   <h2>Datos</h2>
   <p>Antenas: OpenCelliD (CC BY-SA 4.0) y Mozilla Location Service. Torres: © colaboradores de OpenStreetMap (ODbL). Localidades: ENACOM. Relieve: Terrain Tiles (SRTM y otros). Muchas antenas son datos viejos y pueden faltar las nuevas.</p>
   <button id="borrar">Borrar los lugares guardados</button>
@@ -138,6 +141,7 @@ let nuevaHasta=T.recienActualizada()?Date.now()+8000:0;
 let vRumbo=null,vGuia=null,cuadro=0,antes=0,derecho=false;   // valores suavizados que se dibujan
 const CH=['','baja','media','alta'],CC=['',C.rojo,C.ambar,C.verde];
 const nombre=o=>o.tipo==='medido'?'Ya tuviste señal ahí':o.tipo==='pueblo'?`${o.nombre} (tiene ${o.red})`:o.sube>=25?`Más arriba (subís ${o.sube} m)`:o.sube<=-25?`Más abajo (bajás ${-o.sube} m)`:'A tu misma altura';
+const mega=b=>(b/1e6).toFixed(b<1e7?1:0).replace('.',',')+' MB';
 const tiempo=m=>m<60?`unos ${m<10?m:Math.round(m/5)*5} min`:`unas ${(Math.round(m/30)/2+'').replace('.',',')} h`;
 const detalleDe=o=>o.tipo==='medido'?`${metros(o.metros)} · ${hace(o.t)} · ${o.camino?'por donde viniste':'en línea recta'}`:o.tipo==='pueblo'?`${metros(o.metros)} en línea recta`:`${metros(o.metros)} · ${tiempo(o.minutos)} · antena a ${o.km.toFixed(o.km<10?1:0).replace('.',',')} km`;
 const metros=m=>m<1000?Math.round(m/(m<100?1:5))*(m<100?1:5)+' m':(m/1000).toFixed(m<10000?1:0).replace('.',',')+' km';
@@ -172,12 +176,16 @@ const App={
     txt('#gps',!e.permiso?'Sin permiso':!e.gps?'Apagado':!p?'Buscando':viejo?'Sin respuesta':`± ${p.precision} m`);
     $('#gps').style.setProperty('--c',!e.permiso||!e.gps||viejo?C.rojo:!p?C.suave:p.precision<=8?C.verde:p.precision<=20?C.ambar:C.rojo);
     estadoBrujula();
+    const q=e.mapas,pc=q?Math.floor(q.hay*100/q.total):0;
+    txt('#map',!q?'':!q.zona?(q.bajando?`Bajando ${pc}%`:'Falta zona'):q.hay>=q.total?'Todo listo':q.bajando?`Bajando ${pc}%`:'Zona lista');
+    $('#map').style.setProperty('--c',!q||!q.zona?C.rojo:q.bajando&&q.hay<q.total?C.ambar:C.verde);
     const libre=e.listo&&!e.falta&&e.act; // no lo está guiando: se puede hablar de actualizaciones
     if(!e.permiso)aviso('Falta el permiso de ubicación precisa. Sin eso no puede medir ni guiarte.','Permitir',()=>T.permisos());
     else if(!e.gps)aviso('La ubicación del teléfono está apagada.','Prender',()=>T.ajustesGps());
     else if(e.avion)aviso('Está en modo avión: sacalo para poder medir la señal.');
     else if(!e.chip)aviso('No hay un chip puesto: no se puede medir tu señal.');
     else if(p&&p.edad>20)aviso(`Sin GPS desde hace ${p.edad<90?p.edad+' s':Math.round(p.edad/60)+' min'}. Buscá un claro con cielo abierto.`);
+    else if(q&&q.falta&&q.conDatos&&!q.bajando)aviso(`Falta el relieve de esta zona. Con Wi-Fi se baja solo; con tus datos son ${mega(q.falta)}.`,'Bajar',()=>T.bajarZona());
     else if(libre&&nuevaHasta>Date.now())aviso(`Listo: la app se actualizó a la versión ${T.version()}.`);
     else if(libre&&e.act.fase==='permiso')aviso('Para que la app se actualice sola, activá «Permitir de esta fuente».','Activar',()=>T.permitirActualizar());
     else if(libre&&e.act.fase==='abriendo')aviso('Abriendo el instalador…');
@@ -200,7 +208,7 @@ const App={
 };
 function estadoBrujula(){
   const sin=rumbo==null;
-  txt('#bru',sin?(E&&E.pos&&E.pos.rumbo!=null?'Por la marcha':'No disponible'):iman?'Con interferencia':calidad<=1?'Imprecisa':calidad==2?'Aceptable':'Precisa');
+  txt('#bru',sin?(E&&E.pos&&E.pos.rumbo!=null?'Por la marcha':'No disponible'):iman?'Interferencia':calidad<=1?'Imprecisa':calidad==2?'Aceptable':'Precisa');
   $('#bru').style.setProperty('--c',sin?C.suave:iman||calidad<=1?C.rojo:calidad==2?C.ambar:C.verde);
 }
 function textos(){
@@ -208,7 +216,7 @@ function textos(){
   if(e.permiso){
     if(!e.pos){gr='Buscando tu ubicación';sb=e.satelites?`${e.satelites} satélites a la vista. Quedate a cielo abierto.`:'Sin internet puede tardar unos minutos. Quedate a cielo abierto.'}
     else if(!e.falta){gr='Acá tenés buena señal';sb='Si se corta, la flecha te va a guiar.'}
-    else if(!g){gr=e.buscando?'Buscando dónde puede haber señal':'No encontré un lugar cercano';sb=e.buscando?'':e.hayDatos?'Probá en un lugar más alto y despejado, y buscá de nuevo.':'Estás fuera de Salta y Jujuy: ahí todavía no hay datos de antenas.'}
+    else if(!g){gr=e.buscando?'Buscando dónde puede haber señal':'No encontré un lugar cercano';sb=e.buscando?'':e.hayDatos?'Probá en un lugar más alto y despejado, y buscá de nuevo.':(e.mapas&&e.mapas.falta?'Falta el relieve de esta zona. Se baja solo con Wi-Fi y la app abierta.':'Acá no hay datos: la app cubre Argentina.')}
     else if(llego()){gr=g.tipo==='calculado'?'Llegaste al lugar calculado':'Llegaste';sb=s?'':'Levantá el teléfono y esperá unos segundos. Si no engancha, te propongo otro.'}
     else{ch=false;gr=metros(g.metros);
       sb=g.tipo==='medido'?`hasta donde tuviste señal ${hace(g.t)}${g.camino?', por donde viniste':''}`:g.tipo==='pueblo'?(e.opciones.length>1?'en línea recta hasta la localidad':'Cerca no hay un lugar probable. Es la localidad con señal más próxima.'):`Probabilidad ${CH[g.chance]} de tener señal`}
@@ -315,6 +323,8 @@ $('#opDestino').onclick=()=>{if(!E||!E.guia)return;
 $('#gpsBtn').onclick=()=>{detalle=()=>{const p=E.pos,f=(a,b)=>`<dt>${a}</dt><dd>${b}</dd>`;
   abrir('<h2>GPS</h2><dl>'+f('Precisión',p?`± ${p.precision} m`:'Buscando')+f('Satélites en uso',`${E.satUsados} de ${E.satelites}`)+f('Doble frecuencia',E.doble?'Sí':'No detectada')
   +(p?f('Coordenadas',`${p.lat.toFixed(6)}, ${p.lon.toFixed(6)}`)+(p.altura!=null?f('Altura',`${p.altura} m`):'')+(p.esGps?'':f('Origen','Ubicación aproximada del sistema')):'')+'</dl><p>Para mejorarla: cielo abierto, teléfono en la mano y unos segundos quieto. Bajo árboles tupidos o en una quebrada siempre empeora.</p>')};if(E)detalle()};
+$('#mapBtn').onclick=()=>{detalle=()=>{const q=E.mapas,f=(a,b)=>`<dt>${a}</dt><dd>${b}</dd>`;if(!q)return;
+  abrir('<h2>Para usar sin internet</h2><dl>'+f('Antenas y localidades','Todo el país, listo')+f('Relieve de esta zona',q.zona?'Listo':q.falta?'Falta':'No hay datos')+f('Relieve del país',q.hay>=q.total?'Listo':`${mega(q.hay)} de ${mega(q.total)}`)+'</dl><p>'+(q.hay>=q.total?'Ya está todo guardado: no necesitás internet para nada.':q.bajando?'Se está bajando solo, empezando por donde estás. Dejá la app abierta hasta que termine; si se corta, sigue la próxima vez.':'Se baja solo cuando abrís la app con Wi-Fi, empezando por donde estás.')+'</p>')};if(E)detalle()};
 $('#bruBtn').onclick=()=>abrir('<h2>Brújula</h2><p>Para calibrarla, mové el teléfono dibujando un 8 en el aire unos segundos, girando también la muñeca. Hacelo lejos del auto, parlantes, alambrados y fundas con imán.</p><p>Marca el norte verdadero, el mismo de los mapas.</p>');
 function verVista(){const m=vista==='mapa';txt('#vista span',m?'Brújula':'Mapa');$('#vista').setAttribute('aria-label',m?'Ver la brújula':'Ver el mapa del recorrido');
   $('#vista svg').innerHTML=m?'<circle cx="12" cy="12" r="9"/><path d="M15.500 8.500l-2 5-5 2 2-5z"/>':'<circle cx="6" cy="18.500" r="2.500"/><circle cx="18" cy="5.500" r="2.500"/><path d="M8.500 18.500H15a3.250 3.250 0 0 0 0-6.500H9a3.250 3.250 0 0 1 0-6.500h6.500"/>';
