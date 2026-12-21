@@ -30,6 +30,10 @@ android {
             signingConfig = signingConfigs.getByName("debug")
         }
     }
+    // El relieve se lee directo del APK, sin descomprimirlo entero
+    androidResources {
+        noCompress += "bin"
+    }
     lint {
         checkReleaseBuilds = false
         abortOnError = false

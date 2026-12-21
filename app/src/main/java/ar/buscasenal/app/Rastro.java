@@ -122,7 +122,10 @@ public final class Rastro {
      * modo: "ultimo" (donde hubo señal por última vez), "cerca" (el más cercano)
      * o "fuerte" (el de mejor señal, sin irse demasiado lejos).
      */
-    public synchronized Guia guiar(double lat, double lon, String modo) {
+    public Guia guiar(double lat, double lon, String modo) { return guiar(lat, lon, modo, 0, 0); }
+
+    /** Solo lugares a más de lejosDe metros y con al menos nivelMin de señal. */
+    public synchronized Guia guiar(double lat, double lon, String modo, double lejosDe, int nivelMin) {
         // Si pasaste dos veces por el mismo lugar vale la medición más nueva
         Map<Long, Integer> porCelda = new HashMap<>();
         for (int i = 0; i < puntos.size(); i++) porCelda.put(celda(puntos.get(i)), i);
@@ -131,8 +134,9 @@ public final class Rastro {
         double puntaje = Double.MAX_VALUE;
         for (int i : porCelda.values()) {
             Punto p = puntos.get(i);
-            if (!p.senal) continue;
+            if (!p.senal || p.nivel < nivelMin) continue;
             double d = metros(lat, lon, p.lat, p.lon), s;
+            if (d < lejosDe) continue;
             if ("ultimo".equals(modo)) s = -(double) p.t;
             else if ("fuerte".equals(modo)) s = -fuerza(p) + d / 100; // 1 dB equivale a caminar 100 m
             else s = d;
@@ -146,6 +150,19 @@ public final class Rastro {
         g.rumboDirecto = rumbo(lat, lon, g.destino.lat, g.destino.lon);
         calcularCamino(g, mejor, lat, lon);
         return g;
+    }
+
+    /** Lugares a menos de 12 km donde la última medición fue sin señal; los más cercanos primero. */
+    public synchronized List<double[]> sinSenal(double lat, double lon) {
+        Map<Long, Punto> porCelda = new HashMap<>();
+        for (Punto p : puntos) porCelda.put(celda(p), p);
+        List<double[]> r = new ArrayList<>();
+        for (Punto p : porCelda.values()) {
+            double d = metros(lat, lon, p.lat, p.lon);
+            if (!p.senal && d < 12000) r.add(new double[]{p.lat, p.lon, d});
+        }
+        r.sort((a, b) -> Double.compare(a[2], b[2]));
+        return r.size() > 150 ? new ArrayList<>(r.subList(0, 150)) : r;
     }
 
     /** Vuelta por donde se vino: solo si el destino está en el mismo recorrido, sin cortes. */

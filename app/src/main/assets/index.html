@@ -51,20 +51,18 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:ro
 #opciones b{font-weight:600;font-size:15px;white-space:nowrap}
 #opciones svg{flex:none;color:var(--suave)}
 #abajo{display:flex;gap:8px;padding:10px 12px 12px;background:var(--panel);border-top:1px solid var(--linea)}
-#grabar{flex:1;background:var(--verde);color:#08231a;font-weight:700;font-size:16.5px;border-radius:12px;min-height:58px;line-height:1.15}
-#grabar.si{background:var(--alto);color:var(--texto)}
-#grabar.si::before{content:"";display:inline-block;width:12px;height:12px;border-radius:2px;background:var(--rojo);margin-right:9px;vertical-align:-1px}
-#abajo .sec{width:72px;background:var(--alto);border-radius:12px;font-weight:600;font-size:12.5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
-#abajo .sos{background:#4a231b;color:#ffd5cb}
+#buscar{flex:1;background:var(--verde);color:#08231a;font-weight:700;font-size:16.5px;border-radius:12px;min-height:58px;line-height:1.15}
+#abajo .sec{width:88px;background:var(--alto);border-radius:12px;font-weight:600;font-size:12.5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.ch{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
 #velo{position:fixed;inset:0;background:#000a;z-index:4}
-#menuInf{position:fixed;left:0;right:0;bottom:0;background:var(--panel);border-radius:18px 18px 0 0;padding:18px 0 14px;z-index:5}
+#menuInf{max-height:80%;overflow:auto;position:fixed;left:0;right:0;bottom:0;background:var(--panel);border-radius:18px 18px 0 0;padding:18px 0 14px;z-index:5}
 #menuInf h2{font-size:18px;padding:0 20px 8px}
 #menuInf button{display:flex;width:100%;text-align:left;align-items:center;gap:14px;padding:10px 20px}
 #menuInf button span{flex:1}
 #menuInf button b{display:block;font-weight:600}
 #menuInf button small{color:var(--suave);font-size:14px}
-#menuInf button i{width:22px;height:22px;border-radius:50%;border:2px solid var(--suave);flex:none}
-#menuInf button[aria-pressed=true] i{border:7px solid var(--verde)}
+#menuInf button i.r{width:22px;height:22px;border-radius:50%;border:2px solid var(--suave);flex:none}
+#menuInf button[aria-pressed=true] i.r{border:7px solid var(--verde)}
 #menuInf dl{padding:0 20px;display:grid;grid-template-columns:auto 1fr;gap:9px 18px}
 #menuInf dt{color:var(--suave)}#menuInf dd{margin:0;text-align:right;font-weight:600}
 #menuInf p{padding:14px 20px 4px;color:#cfdbd4;font-size:14.5px}
@@ -73,7 +71,7 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:ro
 #hoja header button{width:48px;display:grid;place-items:center}
 #hoja h1{font-size:20px}
 #hoja h2{font-size:17px;margin:18px 0 4px}
-#hoja p{color:#cfdbd4}
+#hoja p{color:#cfdbd4}#hoja p+p{margin-top:9px}
 #borrar{display:block;width:100%;border-radius:12px;background:var(--alto);color:var(--rojo);font-weight:600;margin-top:26px}
 #ver{color:var(--suave);margin-top:18px;font-size:14px}
 </style>
@@ -97,43 +95,45 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:ro
 </main>
 <section id="guia"><div id="giro"></div><div id="dist" class="chico"></div><div id="sub"></div></section>
 <div id="opciones" hidden>
-  <button id="opDestino"><span><small>Destino</small><b></b></span><svg width="20" height="20"><path d="M5 8l5 5 5-5"/></svg></button>
-  <button id="opVia"><span><small>Camino</small><b></b></span><svg width="20" height="20"><path d="M5 8l5 5 5-5"/></svg></button>
+  <button id="opDestino"><span><small></small><b></b></span><svg width="20" height="20"><path d="M5 8l5 5 5-5"/></svg></button>
 </div>
 <footer id="abajo">
-  <button id="grabar">Guardar mi recorrido</button>
+  <button id="buscar">Buscar de nuevo</button>
   <button class="sec" id="compartir"><svg width="24" height="24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg>Ubicación</button>
-  <button class="sec sos" id="emergencia"><svg width="24" height="24"><path d="M6 3h3l2 5-2.500 1.500a12 12 0 0 0 6 6L16 13l5 2v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3z"/></svg>911</button>
 </footer>
 <div id="velo" hidden></div><div id="menuInf" role="dialog" hidden></div>
 
 <div id="hoja" hidden>
   <header><button id="cerrar" aria-label="Volver"><svg width="24" height="24"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Cómo usarla</h1></header>
-  <h2>Antes de entrar al monte</h2>
-  <p>Tocá «Guardar mi recorrido» mientras todavía tenés señal, y esperá a que el GPS esté en verde. Podés apagar la pantalla: sigue guardando y vibra cuando la señal se pierde o vuelve.</p>
-  <h2>Si te quedás sin señal</h2>
-  <p>Girá hasta que la flecha apunte hacia arriba y se ponga verde: esa es la dirección. «Por donde vine» te lleva por tu mismo camino. «En línea recta» no sabe si hay ríos, barrancos o alambrados en el medio.</p>
+  <h2>Abrila y listo</h2>
+  <p>Cuando no hay señal, la app busca sola a qué lugar cercano conviene ir. Girá hasta que la flecha apunte hacia arriba y se ponga verde, y caminá.</p>
+  <h2>De dónde salen los lugares</h2>
+  <p><b>Calculado:</b> usa las antenas conocidas de tu empresa y los cerros que hay en el medio, dentro de Salta y Jujuy. Es una estimación: por eso dice si la probabilidad es alta, media o baja.</p>
+  <p><b>Ya tuviste señal:</b> este teléfono midió señal ahí con la app abierta. Es lo más confiable.</p>
+  <p><b>Localidad:</b> un pueblo que figura con 3G o 4G en los datos de ENACOM. No dice de qué empresa.</p>
+  <p>Si llegás y no hay señal, esperá unos segundos: la app descarta ese lugar y propone otro.</p>
+  <h2>Ojo con el terreno</h2>
+  <p>La flecha marca en línea recta. La app no conoce ríos, barrancos, alambrados ni sendas: elegí vos por dónde pasar.</p>
   <h2>La brújula</h2>
   <p>El número de arriba es hacia dónde apunta el teléfono. El aro amarillo del borde marca la señal. Alejala de imanes, parlantes y del auto. Si dice «imprecisa», mové el teléfono dibujando un 8 en el aire.</p>
   <h2>El mapa de tu recorrido</h2>
-  <p>Se abre con el botón «Mapa». Los puntos verdes llenos son lugares donde hubo señal; los círculos rojos vacíos, donde no hubo.</p>
-  <h2>Lo que no puede hacer</h2>
-  <p>El teléfono solo mide la señal del lugar donde estás. La app no conoce lugares por los que no pasaste grabando, y no asegura que la señal siga estando.</p>
-  <h2>En una emergencia</h2>
-  <p>Probá llamar al 911 aunque diga «sin señal»: el teléfono puede usar la red de otra empresa. Si estás perdido y no tenés un rastro que seguir, suele ser más seguro quedarte en un lugar visible que caminar buscando señal.</p>
+  <p>Se abre con el botón «Mapa». Los puntos verdes llenos son lugares donde hubo señal; los círculos rojos vacíos, donde no hubo. Los aros amarillos son los lugares propuestos.</p>
   <h2>Privacidad</h2>
-  <p>La app no usa internet. Tu recorrido queda solo en este teléfono.</p>
-  <button id="borrar">Borrar los recorridos guardados</button>
+  <p>La app no usa internet y solo trabaja mientras está abierta. Los lugares que mide quedan en este teléfono.</p>
+  <h2>Datos</h2>
+  <p>Antenas: OpenCelliD (CC BY-SA 4.0) y Mozilla Location Service. Torres: © colaboradores de OpenStreetMap (ODbL). Localidades: ENACOM. Relieve: Terrain Tiles (SRTM y otros). Muchas antenas son datos viejos y pueden faltar las nuevas.</p>
+  <button id="borrar">Borrar los lugares guardados</button>
   <div id="ver"></div>
 </div>
 <script>
 const T=window.Telefono,$=s=>document.querySelector(s);
 const C={linea:'#2d4038',tenue:'#5b7067',suave:'#a3b5ac',texto:'#f3f6f1',ambar:'#ffb52e',verde:'#6fe39a',rojo:'#ff8a73',fondo:'#101a17'};
-let E=null,rumbo=null,calidad=3,iman=false,pts=[],rev=-1,hist=[],via='camino',modo='ultimo',vista='brujula',zoom=0,confirmar=0;
+let E=null,rumbo=null,calidad=3,iman=false,pts=[],rev=-1,hist=[],vista='brujula',zoom=0,confirmar=0;
 let vRumbo=null,vGuia=null,cuadro=0,antes=0,derecho=false;   // valores suavizados que se dibujan
-try{modo=localStorage.modo||modo;via=localStorage.via||via}catch(e){}
-const DEST={ultimo:['Última señal','Donde tuviste señal por última vez','hasta donde tuviste señal por última vez'],cerca:['Más cercana','El lugar con señal que te queda más cerca','hasta el lugar con señal más cercano'],fuerte:['Más fuerte','El de mejor señal, sin irse demasiado lejos','hasta el lugar con mejor señal']};
-const VIAS={camino:['Por donde vine','Vuelve por tu mismo recorrido'],directo:['En línea recta','Más corto, pero no sabe qué hay en el medio']};
+const CH=['','baja','media','alta'],CC=['',C.rojo,C.ambar,C.verde];
+const nombre=o=>o.tipo==='medido'?'Ya tuviste señal ahí':o.tipo==='pueblo'?`${o.nombre} (tiene ${o.red})`:o.sube>=25?`Más arriba (subís ${o.sube} m)`:o.sube<=-25?`Más abajo (bajás ${-o.sube} m)`:'A tu misma altura';
+const tiempo=m=>m<60?`unos ${m<10?m:Math.round(m/5)*5} min`:`unas ${(Math.round(m/30)/2+'').replace('.',',')} h`;
+const detalleDe=o=>o.tipo==='medido'?`${metros(o.metros)} · ${hace(o.t)} · ${o.camino?'por donde viniste':'en línea recta'}`:o.tipo==='pueblo'?`${metros(o.metros)} en línea recta`:`${metros(o.metros)} · ${tiempo(o.minutos)} · antena a ${o.km.toFixed(o.km<10?1:0).replace('.',',')} km`;
 const metros=m=>m<1000?Math.round(m/(m<100?1:5))*(m<100?1:5)+' m':(m/1000).toFixed(m<10000?1:0).replace('.',',')+' km';
 const hace=t=>{const m=Math.max(0,Math.round((Date.now()-t)/60000)),d=Math.round(m/1440);return m<1?'recién':m<60?`hace ${m} min`:m<1440?`hace ${Math.round(m/60)} h`:`hace ${d} ${d==1?'día':'días'}`};
 const txt=(s,t)=>{const e=$(s);if(e.textContent!==t)e.textContent=t};
@@ -141,10 +141,9 @@ const dif=(a,b)=>((a-b)%360+540)%360-180;
 const cardinal=g=>['N','NE','E','SE','S','SO','O','NO'][Math.round(g/45)%8];
 
 function aviso(t,b,f){const a=$('#aviso');a.hidden=!t;if(!t)return;txt('#aviso span',t);const k=$('#aviso button');k.hidden=!b;k.textContent=b||'';k.onclick=f}
-const usaCamino=()=>!!(E&&E.guia&&E.guia.hayCamino&&via==='camino');
-const llego=()=>E.guia.metros<Math.max(12,Math.min(35,E.pos.precision));
+const llego=()=>E.guia.directo<Math.max(12,Math.min(35,E.pos.precision));
 /** Hay una dirección que mostrar: sin señal, con GPS y con destino. */
-const guiando=()=>!!(E&&E.permiso&&E.pos&&E.guia&&!E.senal&&!llego());
+const guiando=()=>!!(E&&E.permiso&&E.pos&&E.guia&&E.falta&&!llego());
 /** Hacia dónde mira el teléfono; sin brújula vale el rumbo de la marcha. */
 const frente=()=>rumbo!=null?rumbo:E&&E.pos&&E.pos.rumbo!=null?E.pos.rumbo:null;
 
@@ -155,8 +154,8 @@ const App={
     if(e.puntos>pts.length)pts=pts.concat(JSON.parse(T.puntos(pts.length)));
     if(!mismo){hist.push(e.senal?e.dbm:null);if(hist.length>60)hist.shift()}
     const s=e.senal,ok=e.permiso&&e.listo;
-    txt('#titulo',!ok?'Midiendo…':s?'Hay señal':'Sin señal');
-    $('#titulo').style.color=ok?(s?C.verde:C.rojo):'';
+    txt('#titulo',!ok?'Midiendo…':!s?'Sin señal':e.falta?'Señal débil':'Hay señal');
+    $('#titulo').style.color=ok?(!s?C.rojo:e.falta?C.ambar:C.verde):'';
     document.querySelectorAll('#barras i').forEach((b,i)=>b.classList.toggle('on',s&&i<Math.max(1,e.nivel)));
     const v=hist.filter(x=>x!=null),pr=a=>a.reduce((x,y)=>x+y,0)/a.length;let ten='';
     if(s&&v.length>=16){const d=pr(v.slice(-5))-pr(v.slice(-15,-5));ten=d>=4?'mejorando':d<=-4?'bajando':''}
@@ -171,17 +170,16 @@ const App={
     else if(!e.gps)aviso('La ubicación del teléfono está apagada.','Prender',()=>T.ajustesGps());
     else if(e.avion)aviso('Está en modo avión: sacalo para poder medir la señal.');
     else if(!e.chip)aviso('No hay un chip puesto: no se puede medir tu señal.');
-    else if(e.listo&&!s&&e.otras)aviso('Se detecta una antena, quizás de otra empresa. El 911 podría funcionar desde acá.');
     else if(p&&p.edad>20)aviso(`Sin GPS desde hace ${p.edad<90?p.edad+' s':Math.round(p.edad/60)+' min'}. Buscá un claro con cielo abierto.`);
     else if(rumbo!=null&&iman)aviso('Hay metal o un imán cerca: la brújula puede marcar mal. Alejate del auto o sacá la funda.');
     else if(rumbo!=null&&calidad<=1)aviso('Brújula imprecisa: mové el teléfono dibujando un 8 en el aire.');
     else aviso('');
     textos();
-    const g=e.guia;
-    $('#opciones').hidden=!g||s;
-    if(g){txt('#opDestino b',DEST[modo][0]);txt('#opVia b',usaCamino()?VIAS.camino[0]:VIAS.directo[0]);$('#opVia').disabled=!g.hayCamino;$('#opVia svg').style.visibility=g.hayCamino?'':'hidden'}
-    const b=$('#grabar');b.classList.toggle('si',e.grabando);b.disabled=!e.permiso;b.style.opacity=e.permiso?1:.4;
-    txt('#grabar',e.grabando?'Terminar recorrido':'Guardar mi recorrido');
+    const g=e.guia,n=(e.opciones||[]).length;
+    $('#opciones').hidden=!g||!e.falta;
+    if(g){txt('#opDestino b',nombre(g));txt('#opDestino small',n>1?`Destino, ${n-1} ${n==2?'opción':'opciones'} más`:'Destino')}
+    const b=$('#buscar');b.disabled=!p||!e.falta||e.buscando;b.style.opacity=b.disabled?.4:1;
+    txt('#buscar',e.buscando&&p&&e.falta?'Buscando…':'Buscar de nuevo');
     $('#zoom').hidden=vista!=='mapa'||!p;
     if(!$('#menuInf').hidden&&detalle)detalle();
     grafico();mover();
@@ -197,10 +195,11 @@ function textos(){
   const e=E,g=e.guia,s=e.senal,d=$('#dist');let gr='',ch=true,sb='';
   if(e.permiso){
     if(!e.pos){gr='Buscando tu ubicación';sb=e.satelites?`${e.satelites} satélites a la vista. Quedate a cielo abierto.`:'Sin internet puede tardar unos minutos. Quedate a cielo abierto.'}
-    else if(s){gr=e.grabando?'Recorrido en marcha':'Estás en un lugar con señal';sb=e.grabando?'Los lugares con señal se marcan solos.':'Tocá el botón verde antes de alejarte.'}
-    else if(!g){gr='Todavía no hay a dónde volver';sb=e.grabando?'No hubo señal desde que empezaste a guardar. Probá en un lugar más alto y despejado.':'No hay lugares con señal guardados.'}
-    else if(llego()){gr='Llegaste: acá hubo señal';sb='Levantá el teléfono, girá despacio y esperá un minuto.'}
-    else{ch=false;gr=metros(usaCamino()?g.metrosCamino:g.metros);sb=`${DEST[modo][2]}, ${hace(g.t)}`}
+    else if(!e.falta){gr='Acá tenés buena señal';sb='Si se corta, la flecha te va a guiar.'}
+    else if(!g){gr=e.buscando?'Buscando dónde puede haber señal':'No encontré un lugar cercano';sb=e.buscando?'':e.hayDatos?'Probá en un lugar más alto y despejado, y buscá de nuevo.':'Estás fuera de Salta y Jujuy: ahí todavía no hay datos de antenas.'}
+    else if(llego()){gr=g.tipo==='calculado'?'Llegaste al lugar calculado':'Llegaste';sb=s?'':'Levantá el teléfono y esperá unos segundos. Si no engancha, te propongo otro.'}
+    else{ch=false;gr=metros(g.metros);
+      sb=g.tipo==='medido'?`hasta donde tuviste señal ${hace(g.t)}${g.camino?', por donde viniste':''}`:g.tipo==='pueblo'?(e.opciones.length>1?'en línea recta hasta la localidad':'Cerca no hay un lugar probable. Es la localidad con señal más próxima.'):`Probabilidad ${CH[g.chance]} de tener señal`}
   }
   d.classList.toggle('chico',ch);txt('#dist',gr);txt('#sub',sb);
 }
@@ -210,7 +209,7 @@ function giroTexto(){
     if(f==null)t='Caminá unos pasos para saber hacia dónde vas';
     else{const a=dif(vGuia,vRumbo),m=Math.abs(a);
       const d=derecho?m<18:m<10; // margen distinto para que no parpadee
-      if(d&&!derecho)T.toque();derecho=d;
+      derecho=d;
       t=d?'Seguí derecho':m>150?'Date vuelta':`Girá ${m<40?'un poco ':''}a la ${a>0?'derecha':'izquierda'}`}
   }else derecho=false;
   txt('#giro',t);$('#giro').hidden=!t;$('#giro').style.color=derecho?C.verde:C.ambar;
@@ -220,7 +219,7 @@ function mover(){if(!cuadro){antes=performance.now();cuadro=requestAnimationFram
 function paso(ahora){
   cuadro=0;if(!E)return;
   const k=1-Math.exp(-Math.min(100,Math.max(8,ahora-antes))/110);antes=ahora;
-  const f=frente()??0,g=guiando()?(usaCamino()?E.guia.rumboCamino:E.guia.rumbo):null;let sigue=false;
+  const f=frente()??0,g=guiando()?E.guia.rumbo:null;let sigue=false;
   const ir=(v,a)=>{if(a==null)return null;if(v==null)return a;const d=dif(a,v);if(Math.abs(d)<.15)return a;sigue=true;return(v+d*k+360)%360};
   vRumbo=ir(vRumbo,f);vGuia=ir(vGuia,g);
   giroTexto();dibujar();
@@ -268,7 +267,7 @@ function mapa(){
   const[x,w,h]=lienzo($('#lienzo'));if(!E.permiso)return;
   const cx=w/2,cy=h/2,R=Math.min(w,h)/2-18,p=E.pos,g=E.guia;if(R<30)return;
   const a0=rad(-vRumbo);x.textBaseline='middle';
-  let i=PASOS.findIndex(q=>q>=(g?g.metros*1.12:80));if(i<0)i=PASOS.length-1;
+  let i=PASOS.findIndex(q=>q>=(g&&E.falta?g.directo*1.12:80));if(i<0)i=PASOS.length-1;
   i=Math.max(0,Math.min(PASOS.length-1,i+zoom));radio=PASOS[i];const k=R/radio;
   x.strokeStyle=C.linea;x.lineWidth=1.5;for(const f of[.5,1]){x.beginPath();x.arc(cx,cy,R*f,0,7);x.stroke()}
   letra(x,0,'13px',C.suave);x.textAlign='left';x.fillText('radio '+metros(radio),14,h-10);
@@ -287,6 +286,7 @@ function mapa(){
     if(ux<-9||uy<-9||ux>w+9||uy>h+9)return;x.beginPath();x.arc(ux,uy,s?2.6+pts[j][3]*.6:3.2,0,7);
     if(s){x.fillStyle=C.verde;x.fill()}else{x.fillStyle=C.fondo;x.fill();x.strokeStyle=C.rojo;x.lineWidth=1.6;x.stroke()}});
   x.restore();
+  if(E.falta)for(const q of E.opciones||[]){const[tx,ty]=pos(q.lat,q.lon);if(Math.hypot(tx-cx,ty-cy)<=R){x.beginPath();x.arc(tx,ty,6,0,7);x.strokeStyle=C.ambar;x.lineWidth=2;x.stroke()}}
   if(vGuia!=null){const[tx,ty]=pos(g.lat,g.lon);if(Math.hypot(tx-cx,ty-cy)<=R){x.beginPath();x.arc(tx,ty,10,0,7);x.strokeStyle=C.ambar;x.lineWidth=3;x.stroke()}
     flecha(x,cx,cy,dif(vGuia,vRumbo),Math.min(30,R*.28),derecho?C.verde:C.ambar)}
   else{x.beginPath();x.arc(cx,cy,8,0,7);x.fillStyle=C.texto;x.strokeStyle=C.fondo;x.lineWidth=4;x.stroke();x.fill()}
@@ -297,13 +297,9 @@ let detalle=null;
 function abrir(t){$('#menuInf').innerHTML=t;$('#menuInf').hidden=$('#velo').hidden=false}
 function cerrar(){$('#menuInf').hidden=$('#velo').hidden=true;detalle=null}
 $('#velo').onclick=cerrar;
-function elegir(titulo,ops,act,f){
-  abrir(`<h2>${titulo}</h2>`+Object.entries(ops).map(([k,o])=>`<button data-k="${k}" aria-pressed="${k===act}"><span><b>${o[0]}</b><small>${o[1]}</small></span><i></i></button>`).join(''));
-  document.querySelectorAll('#menuInf button').forEach(b=>b.onclick=()=>{f(b.dataset.k);cerrar()});
-}
-const guardar=(k,v)=>{try{localStorage[k]=v}catch(e){}};
-$('#opDestino').onclick=()=>elegir('¿Hacia dónde ir?',DEST,modo,k=>{modo=k;zoom=0;guardar('modo',k);T.modo(k);txt('#opDestino b',DEST[k][0])});
-$('#opVia').onclick=()=>elegir('¿Por qué camino?',VIAS,via,k=>{via=k;guardar('via',k);App.estado(E,true)});
+$('#opDestino').onclick=()=>{if(!E||!E.guia)return;
+  abrir('<h2>¿A dónde ir?</h2>'+E.opciones.map(o=>`<button data-k="${o.k}" aria-pressed="${o.k===E.guia.k}"><span><b>${nombre(o)}</b><small>${detalleDe(o)}${o.chance&&o.tipo==='calculado'?`<br><i class="ch" style="background:${CC[o.chance]}"></i>Probabilidad ${CH[o.chance]}`:''}</small></span><i class="r"></i></button>`).join(''));
+  document.querySelectorAll('#menuInf button').forEach(b=>b.onclick=()=>{T.elegir(b.dataset.k);E.guia=E.opciones.find(o=>o.k===b.dataset.k)||E.guia;zoom=0;App.estado(E,true);cerrar()})};
 $('#gpsBtn').onclick=()=>{detalle=()=>{const p=E.pos,f=(a,b)=>`<dt>${a}</dt><dd>${b}</dd>`;
   abrir('<h2>GPS</h2><dl>'+f('Precisión',p?`± ${p.precision} m`:'Buscando')+f('Satélites en uso',`${E.satUsados} de ${E.satelites}`)+f('Doble frecuencia',E.doble?'Sí':'No detectada')
   +(p?f('Coordenadas',`${p.lat.toFixed(6)}, ${p.lon.toFixed(6)}`)+(p.altura!=null?f('Altura',`${p.altura} m`):'')+(p.esGps?'':f('Origen','Ubicación aproximada del sistema')):'')+'</dl><p>Para mejorarla: cielo abierto, teléfono en la mano y unos segundos quieto. Bajo árboles tupidos o en una quebrada siempre empeora.</p>')};if(E)detalle()};
@@ -314,14 +310,13 @@ function verVista(){const m=vista==='mapa';txt('#vista span',m?'Brújula':'Mapa'
 $('#vista').onclick=()=>{vista=vista==='mapa'?'brujula':'mapa';zoom=0;verVista();if(E)dibujar()};
 $('#mas').onclick=()=>{if(radio>PASOS[0])zoom--;dibujar()};
 $('#menos').onclick=()=>{if(radio<PASOS[PASOS.length-1])zoom++;dibujar()};
-$('#grabar').onclick=()=>E&&T.grabar(!E.grabando);
+$('#buscar').onclick=()=>{T.buscar();if(E){E.buscando=true;App.estado(E,true)}};
 $('#compartir').onclick=()=>T.compartir();
-$('#emergencia').onclick=()=>T.emergencia();
-$('#menuBtn').onclick=()=>{$('#hoja').hidden=false;$('#hoja').scrollTop=0;confirmar=0;txt('#borrar','Borrar los recorridos guardados')};
+$('#menuBtn').onclick=()=>{$('#hoja').hidden=false;$('#hoja').scrollTop=0;confirmar=0;txt('#borrar','Borrar los lugares guardados')};
 $('#cerrar').onclick=()=>$('#hoja').hidden=true;
 $('#borrar').onclick=()=>{if(!confirmar){confirmar=1;txt('#borrar','¿Seguro? Tocá de nuevo para borrar todo');return}T.borrar();$('#hoja').hidden=true};
 addEventListener('resize',mover);
-verVista();T.modo(modo);txt('#ver','Versión '+T.version());T.lista();
+verVista();txt('#ver','Versión '+T.version());T.lista();
 </script>
 </body>
 </html>

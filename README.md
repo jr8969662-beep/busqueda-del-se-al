@@ -1,25 +1,29 @@
 # Busca Señal
 
-App Android que guarda por dónde pasaste y si había señal. Cuando te quedás sin señal, una flecha te lleva de vuelta al último lugar donde hubo. Funciona sin internet.
+App Android que, cuando no hay señal de celular, calcula a qué lugar cercano conviene ir y te guía con una brújula. Funciona sin internet y solo trabaja mientras está abierta. Zona con datos: Salta y Jujuy.
 
 **Descargar:** [BuscaSenal.apk](https://github.com/jr8969662-beep/busqueda-del-se-al/releases/download/apk/BuscaSenal.apk) (Android 8 o más nuevo)
 
-## Qué hace
+## Cómo decide
 
-- Mide la señal en vivo y muestra si mejora o baja.
-- Guarda el recorrido aunque la pantalla esté apagada, y vibra cuando la señal se pierde o vuelve.
-- Guía por el mismo camino de ida o en línea recta, hasta la última señal, la más cercana o la más fuerte.
-- Brújula con norte verdadero que dice hacia dónde girar, y avisa si está imprecisa o hay metal cerca.
-- GPS en máxima precisión, con un filtro que descarta saltos (`Filtro.java`).
-- Manda tu ubicación y deja marcado el 911.
+1. Toma tu ubicación por GPS y la empresa del chip.
+2. Para cada punto del terreno a menos de 4 km (o 10 si no encuentra) estima la señal que llega de las antenas conocidas, según la distancia y los cerros del medio.
+3. Propone hasta tres lugares, comparando la probabilidad con el esfuerzo de llegar; más los lugares donde el teléfono ya midió señal y la localidad con 3G/4G más próxima.
+4. Si llegás y no hay señal, descarta el lugar, le baja el peso a esa antena y propone otro.
 
-## Qué no hace
+Es una estimación, no una garantía: muchas antenas son datos de 2015, su posición es aproximada y pueden faltar las nuevas. No conoce ríos, alambrados ni sendas.
 
-No detecta señal a distancia: solo conoce los lugares por donde pasaste grabando. No asegura que la señal siga ahí. No reemplaza a un comunicador satelital.
+## Datos
+
+- Antenas: [OpenCelliD](https://opencellid.org) (CC BY-SA 4.0) y Mozilla Location Service, por medio de [lacells](https://github.com/wvengen/lacells) y [yuiseki/opencellid](https://huggingface.co/datasets/yuiseki/opencellid)
+- Torres: © colaboradores de [OpenStreetMap](https://www.openstreetmap.org/copyright) (ODbL)
+- Localidades con 3G/4G: [ENACOM](https://indicadores.enacom.gob.ar/Mapas/conectividad)
+- Relieve: [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) (SRTM y otros)
+
+`datos/armar.py` junta las fuentes de `datos/fuentes` en `antenas.csv`. `datos/enacom.py` y `datos/bajar.py` vuelven a bajar las localidades y el relieve.
 
 ## Para seguir trabajándola
 
-- Cada cambio en `main` arma el APK nuevo y lo deja en el enlace de descarga. Se instala encima del anterior.
-- La pantalla es `app/src/main/assets/index.html`; los cálculos están en `Rastro.java` y se prueban con `pruebas/PruebaRastro.java`.
-- También abre directo en Android Studio.
+- Cada cambio en `main` prueba los cálculos, arma el APK y lo deja en el enlace de descarga. Se instala encima del anterior.
+- Pantalla: `app/src/main/assets/index.html`. Cálculos: `Buscador.java`, `Terreno.java`, `Filtro.java`, `Rastro.java`, con sus pruebas en `pruebas/`.
 - La clave de firma (`app/debug.keystore`) está en el repositorio, así que es pública. Antes de repartir la app a mucha gente conviene cambiarla por una privada.

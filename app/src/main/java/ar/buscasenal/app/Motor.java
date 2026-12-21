@@ -12,15 +12,11 @@ import android.location.Location;
 import android.location.LocationListener;
 import android.location.LocationManager;
 import android.location.LocationRequest;
-import android.media.AudioManager;
-import android.media.ToneGenerator;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.SystemClock;
-import android.os.VibrationEffect;
-import android.os.Vibrator;
 import android.provider.Settings;
 import android.telephony.CellIdentity;
 import android.telephony.CellInfo;
@@ -38,13 +34,23 @@ import android.telephony.TelephonyCallback;
 import android.telephony.TelephonyManager;
 
 import java.io.File;
+import java.io.FileInputStream;
+import java.io.InputStreamReader;
+import java.nio.channels.FileChannel;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
+import android.content.res.AssetFileDescriptor;
+
+import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
 /**
- * Mide la señal y la ubicación. Vive mientras la pantalla esté abierta o se esté grabando.
+ * Mide la señal y la ubicación y busca hacia dónde ir. Solo trabaja con la app abierta.
  * Todo corre en el hilo principal.
  */
 public final class Motor {
@@ -65,9 +71,8 @@ public final class Motor {
     private final Handler h = new Handler(Looper.getMainLooper());
     final Rastro rastro;
 
-    boolean pantalla, grabando;
+    boolean pantalla;
     private boolean activo;
-    Runnable alCambiarAviso; // el servicio actualiza su notificación
 
     private int estadoServicio = -1;   // -1: todavía no se sabe
     private int nivelRadio = 0, dbmRadio = Rastro.SIN_DATO;
@@ -104,7 +109,7 @@ public final class Motor {
 
     /** Prende o apaga los sensores según haga falta. */
     void actualizar() {
-        boolean hace = (pantalla || grabando) && permiso();
+        boolean hace = pantalla && permiso();
         if (hace && !activo) prender();
         else if (!hace && activo) apagar();
     }
@@ -114,6 +119,9 @@ public final class Motor {
         activo = true;
         estadoServicio = -1;
         senalEstable = null;
+        candidataDesde = 0;
+        forzar = true;
+        rastro.nuevoRecorrido();
         try {
             if (Build.VERSION.SDK_INT >= 31) escucharNuevo();
             else tel.listen(escuchaVieja, PhoneStateListener.LISTEN_SERVICE_STATE | PhoneStateListener.LISTEN_SIGNAL_STRENGTHS);
@@ -145,7 +153,8 @@ public final class Motor {
         @Override public void run() {
             pedirCeldas();
             revisarCambio();
-            h.postDelayed(this, pantalla ? 2000 : 5000);
+            revisarBusqueda();
+            h.postDelayed(this, 2000);
         }
     };
 
@@ -296,23 +305,8 @@ public final class Motor {
         senalEstable = s;
         if (!primera) {
             guardarPunto();
-            avisar(s);
+            forzar = true;
         }
-        if (alCambiarAviso != null) alCambiarAviso.run();
-    }
-
-    private void avisar(boolean aparecio) {
-        try {
-            Vibrator v = (Vibrator) ctx.getSystemService(Context.VIBRATOR_SERVICE);
-            v.vibrate(aparecio
-                    ? VibrationEffect.createWaveform(new long[]{0, 250, 120, 250, 120, 500}, -1)
-                    : VibrationEffect.createOneShot(700, VibrationEffect.DEFAULT_AMPLITUDE));
-            if (aparecio) {
-                ToneGenerator tono = new ToneGenerator(AudioManager.STREAM_NOTIFICATION, 90);
-                tono.startTone(ToneGenerator.TONE_PROP_BEEP2, 500);
-                h.postDelayed(tono::release, 900);
-            }
-        } catch (RuntimeException ignorado) { /* sin sonido disponible */ }
     }
 
     // ---------- Ubicación ----------
@@ -406,7 +400,7 @@ public final class Motor {
 
     private void guardarPunto() {
         // Sin saber el estado de la red no se guarda nada: un punto falso te mandaría a un lugar equivocado
-        if (!grabando || senalEstable == null || !ubicacionFresca()) return;
+        if (senalEstable == null || !ubicacionFresca()) return;
         if (!ultima.hasAccuracy() || ultima.getAccuracy() > PRECISION_MAX_M) return;
         if (haySenal() != senalEstable || modoAvion()) return; // cambiando o en modo avión: esperar
         rastro.agregar(System.currentTimeMillis(), ultima.getLatitude(), ultima.getLongitude(),
@@ -421,17 +415,174 @@ public final class Motor {
         catch (RuntimeException e) { return false; }
     }
 
-    String textoAviso() {
-        if (estadoServicio == -1) return "Midiendo la señal…";
-        return haySenal() ? "Hay señal. Guardando el recorrido." : "Sin señal. Abrí la app para ver hacia dónde volver.";
+    // ---------- Búsqueda de lugares con señal ----------
+
+    private static final class Opcion {
+        String clave;
+        Buscador.Lugar lugar; // null: lugar donde este teléfono ya tuvo señal
+        double costo;
+    }
+
+    private final ExecutorService taller = Executors.newSingleThreadExecutor();
+    private Buscador buscador;            // solo lo usa el taller
+    private boolean buscando, forzar = true, hayDatos = true;
+    private double[] buscadoEn;           // dónde se hizo la última búsqueda
+    private List<Buscador.Lugar> lugares = new ArrayList<>();
+    private String elegida;               // clave del destino actual
+    private long llegoMs;
+
+    /** La empresa del chip, aunque no haya señal: C Claro, M Movistar, P Personal. */
+    private String empresa() {
+        String s = tel.getSimOperator();
+        if (s == null || s.length() < 5 || !s.startsWith("722")) return "";
+        switch (Integer.parseInt(s.substring(3))) {
+            case 310: case 320: case 330: return "C";
+            case 1: case 7: case 10: case 70: return "M";
+            case 34: case 36: case 340: case 341: return "P";
+            default: return "";
+        }
+    }
+
+    boolean falta() { return !haySenal() || nivel() <= 1; }
+
+    void buscarDeNuevo() {
+        forzar = true;
+        elegida = null;
+        revisarBusqueda();
+    }
+
+    void elegir(String clave) { elegida = clave; llegoMs = 0; }
+
+    private void revisarBusqueda() {
+        if (!activo || buscando || estadoServicio == -1 || !ubicacionFresca() || !falta()) return;
+        if (ultima.getAccuracy() > 150) return;
+        double la = ultima.getLatitude(), lo = ultima.getLongitude();
+        long ahora = SystemClock.elapsedRealtime();
+
+        // Llegó al lugar propuesto y pasó un rato sin señal: descartarlo y proponer otro
+        Buscador.Lugar d = lugar(elegida);
+        boolean llego = d != null && !haySenal()
+                && Rastro.metros(la, lo, d.lat, d.lon) < Math.max(25, Math.min(50, ultima.getAccuracy()));
+        if (!llego) llegoMs = 0;
+        else if (llegoMs == 0) llegoMs = ahora;
+        boolean fallo = llego && ahora - llegoMs > 20000;
+
+        boolean lejos = buscadoEn == null || Rastro.metros(la, lo, buscadoEn[0], buscadoEn[1]) > 400;
+        // Si va camino a un destino no se lo cambia a cada rato
+        boolean enCamino = d != null && buscadoEn != null
+                && Rastro.metros(la, lo, d.lat, d.lon) < Rastro.metros(buscadoEn[0], buscadoEn[1], d.lat, d.lon);
+        if (!forzar && !fallo && !(lejos && !enCamino)) return;
+
+        final boolean cambiar = forzar || fallo || elegida == null;
+        final List<double[]> sin = rastro.sinSenal(la, lo);
+        if (!haySenal()) sin.add(0, new double[]{la, lo, 0});
+        if (fallo) sin.add(new double[]{d.lat, d.lon, 0});
+        final String e = modoAvion() ? "" : empresa();
+        forzar = false;
+        llegoMs = 0;
+        buscando = true;
+        buscadoEn = new double[]{la, lo};
+        taller.execute(() -> {
+            List<Buscador.Lugar> r = new ArrayList<>();
+            boolean ok = false;
+            try {
+                if (buscador == null) buscador = cargar();
+                r = buscador.buscar(la, lo, e, sin);
+                ok = buscador.hayRelieve(la, lo);
+            } catch (Exception x) {
+                android.util.Log.e("BuscaSenal", "No se pudo buscar", x);
+            }
+            final List<Buscador.Lugar> listo = r;
+            final boolean datos = ok;
+            h.post(() -> {
+                buscando = false;
+                lugares = listo;
+                hayDatos = datos;
+                if (cambiar || lugar(elegida) == null && !"medido".equals(elegida)) elegida = null;
+            });
+        });
+    }
+
+    private Buscador cargar() throws java.io.IOException {
+        try (AssetFileDescriptor f = ctx.getAssets().openFd("relieve.bin");
+             FileInputStream i = new FileInputStream(f.getFileDescriptor());
+             InputStreamReader l = new InputStreamReader(ctx.getAssets().open("antenas.csv"), StandardCharsets.UTF_8)) {
+            return new Buscador(new Terreno(i.getChannel().map(FileChannel.MapMode.READ_ONLY,
+                    f.getStartOffset(), f.getLength())), l);
+        }
+    }
+
+    private static String clave(Buscador.Lugar l) {
+        return Math.round(l.lat * 1e5) + "_" + Math.round(l.lon * 1e5);
+    }
+
+    private Buscador.Lugar lugar(String clave) {
+        for (Buscador.Lugar l : lugares) if (clave(l).equals(clave)) return l;
+        return null;
+    }
+
+    private void ponerDestinos(JSONObject o, double la, double lo) throws JSONException {
+        List<Opcion> ops = new ArrayList<>();
+        Rastro.Guia g = rastro.guiar(la, lo, "cerca", 40, haySenal() ? 2 : 0);
+        if (g != null && g.metrosDirecto < 15000) {
+            Opcion p = new Opcion();
+            p.clave = "medido";
+            p.costo = (g.hayCamino ? g.metrosCamino : g.metrosDirecto * 1.2) / 4000 * 60;
+            ops.add(p);
+        }
+        for (Buscador.Lugar l : lugares) {
+            Opcion p = new Opcion();
+            p.clave = clave(l);
+            p.lugar = l;
+            p.costo = l.pueblo ? 1e6 : l.minutos + (3 - l.chance()) * 15;
+            ops.add(p);
+        }
+        ops.sort((a, b) -> Double.compare(a.costo, b.costo));
+        boolean esta = false;
+        for (Opcion p : ops) esta |= p.clave.equals(elegida);
+        if (!esta) elegida = ops.isEmpty() || buscando ? null : ops.get(0).clave;
+
+        JSONArray lista = new JSONArray();
+        for (Opcion p : ops) {
+            JSONObject j = new JSONObject();
+            j.put("k", p.clave);
+            if (p.lugar == null) {
+                j.put("tipo", "medido");
+                j.put("lat", g.destino.lat);
+                j.put("lon", g.destino.lon);
+                j.put("t", g.destino.t);
+                j.put("directo", g.metrosDirecto);
+                j.put("camino", g.hayCamino);
+                j.put("metros", g.hayCamino ? g.metrosCamino : g.metrosDirecto);
+                j.put("rumbo", g.hayCamino ? g.rumboCamino : g.rumboDirecto);
+                j.put("minutos", Math.max(1, Math.round(p.costo)));
+            } else {
+                Buscador.Lugar l = p.lugar;
+                double m = Rastro.metros(la, lo, l.lat, l.lon);
+                j.put("tipo", l.pueblo ? "pueblo" : "calculado");
+                j.put("lat", l.lat);
+                j.put("lon", l.lon);
+                j.put("directo", m);
+                j.put("metros", m);
+                j.put("rumbo", Rastro.rumbo(la, lo, l.lat, l.lon));
+                j.put("minutos", l.minutos);
+                j.put("sube", l.sube);
+                j.put("chance", l.chance());
+                j.put("km", l.kmAntena);
+                j.put("nombre", l.antena.nombre);
+                j.put("red", l.antena.red);
+            }
+            lista.put(j);
+            if (p.clave.equals(elegida)) o.put("guia", j);
+        }
+        o.put("opciones", lista);
     }
 
     // ---------- Para la pantalla ----------
 
-    JSONObject estado(String modo) throws JSONException {
+    JSONObject estado() throws JSONException {
         JSONObject o = new JSONObject();
         o.put("permiso", permiso());
-        o.put("grabando", grabando);
         o.put("listo", estadoServicio != -1);
         o.put("senal", haySenal());
         o.put("dbm", dbm() == Rastro.SIN_DATO ? JSONObject.NULL : dbm());
@@ -442,6 +593,9 @@ public final class Motor {
         o.put("chip", tel.getSimState() != TelephonyManager.SIM_STATE_ABSENT);
         o.put("otras", !haySenal() && antenasVisibles > 0);
         o.put("gps", gpsPrendido());
+        o.put("falta", falta());
+        o.put("buscando", buscando || buscadoEn == null);
+        o.put("hayDatos", hayDatos);
         o.put("satelites", satelites);
         o.put("satUsados", satUsados);
         o.put("doble", dobleFrecuencia);
@@ -458,21 +612,7 @@ public final class Motor {
             if (ultima.hasBearing() && ultima.hasSpeed() && ultima.getSpeed() > 0.7f && ubicacionFresca())
                 u.put("rumbo", ultima.getBearing());
             o.put("pos", u);
-            Rastro.Guia g = rastro.guiar(ultima.getLatitude(), ultima.getLongitude(), modo);
-            if (g != null) {
-                JSONObject j = new JSONObject();
-                j.put("lat", g.destino.lat);
-                j.put("lon", g.destino.lon);
-                j.put("t", g.destino.t);
-                j.put("dbm", g.destino.dbm == Rastro.SIN_DATO ? JSONObject.NULL : g.destino.dbm);
-                j.put("nivel", g.destino.nivel);
-                j.put("metros", g.metrosDirecto);
-                j.put("rumbo", g.rumboDirecto);
-                j.put("hayCamino", g.hayCamino);
-                j.put("metrosCamino", g.metrosCamino);
-                j.put("rumboCamino", g.rumboCamino);
-                o.put("guia", j);
-            }
+            ponerDestinos(o, ultima.getLatitude(), ultima.getLongitude());
         }
         return o;
     }

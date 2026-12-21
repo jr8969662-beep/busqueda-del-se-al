@@ -23,9 +23,10 @@ jobs:
           java-version: 17
       - name: Probar los cálculos de la guía
         run: |
-          javac -encoding UTF-8 -d /tmp/p app/src/main/java/ar/buscasenal/app/{Rastro,Filtro}.java pruebas/*.java
+          javac -encoding UTF-8 -d /tmp/p app/src/main/java/ar/buscasenal/app/{Rastro,Filtro,Terreno,Buscador}.java pruebas/*.java
           java -cp /tmp/p PruebaRastro
           java -cp /tmp/p PruebaFiltro
+          java -cp /tmp/p PruebaBuscador
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.9"

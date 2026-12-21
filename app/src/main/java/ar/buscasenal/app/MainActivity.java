@@ -13,7 +13,6 @@ import android.hardware.SensorEventListener;
 import android.hardware.SensorManager;
 import android.location.Location;
 import android.net.Uri;
-import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -38,7 +37,6 @@ public class MainActivity extends Activity implements SensorEventListener {
     private Sensor brujula, iman;
     private SharedPreferences ajustes;
     private final Handler h = new Handler(Looper.getMainLooper());
-    private volatile String modo = "ultimo";
     private boolean lista, visible;
     private long ultimoRumbo;
     private int calidadBrujula = SensorManager.SENSOR_STATUS_ACCURACY_HIGH;
@@ -55,6 +53,7 @@ public class MainActivity extends Activity implements SensorEventListener {
         brujula = sensores.getDefaultSensor(Sensor.TYPE_ROTATION_VECTOR);
         if (brujula == null) brujula = sensores.getDefaultSensor(Sensor.TYPE_GEOMAGNETIC_ROTATION_VECTOR);
         iman = sensores.getDefaultSensor(Sensor.TYPE_MAGNETIC_FIELD);
+        getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         web = new WebView(this);
         web.setBackgroundColor(0xFF101A17);
         web.getSettings().setJavaScriptEnabled(true);
@@ -70,7 +69,6 @@ public class MainActivity extends Activity implements SensorEventListener {
         List<String> p = new ArrayList<>();
         p.add(Manifest.permission.ACCESS_FINE_LOCATION);
         p.add(Manifest.permission.ACCESS_COARSE_LOCATION);
-        if (Build.VERSION.SDK_INT >= 33) p.add(Manifest.permission.POST_NOTIFICATIONS);
         requestPermissions(p.toArray(new String[0]), 1);
     }
 
@@ -112,7 +110,7 @@ public class MainActivity extends Activity implements SensorEventListener {
             if (!visible) return;
             if (lista) {
                 try {
-                    web.evaluateJavascript("App.estado(" + motor.estado(modo) + ")", null);
+                    web.evaluateJavascript("App.estado(" + motor.estado() + ")", null);
                 } catch (JSONException ignorado) { }
             }
             h.postDelayed(this, 1000);
@@ -160,7 +158,9 @@ public class MainActivity extends Activity implements SensorEventListener {
     private final class Puente {
         @JavascriptInterface public void lista() { h.post(() -> { lista = true; h.removeCallbacks(pintar); h.post(pintar); }); }
 
-        @JavascriptInterface public void modo(String s) { modo = s; }
+        @JavascriptInterface public void elegir(String k) { h.post(() -> motor.elegir(k)); }
+
+        @JavascriptInterface public void buscar() { h.post(() -> motor.buscarDeNuevo()); }
 
         @JavascriptInterface public String puntos(int desde) {
             JSONArray a = new JSONArray();
@@ -186,26 +186,7 @@ public class MainActivity extends Activity implements SensorEventListener {
             h.post(() -> abrir(new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS)));
         }
 
-        @JavascriptInterface public void grabar(boolean si) {
-            h.post(() -> {
-                Intent i = new Intent(MainActivity.this, GrabarService.class);
-                if (si) { if (motor.permiso()) startForegroundService(i); }
-                else stopService(i);
-            });
-        }
-
         @JavascriptInterface public void borrar() { h.post(() -> motor.rastro.borrar()); }
-
-        /** Abre el teléfono con el número marcado; la llamada la hace la persona. */
-        @JavascriptInterface public void emergencia() {
-            h.post(() -> abrir(new Intent(Intent.ACTION_DIAL, Uri.parse("tel:911"))));
-        }
-
-        /** Toque corto cuando quedás apuntando bien. */
-        @JavascriptInterface public void toque() {
-            h.post(() -> web.performHapticFeedback(android.view.HapticFeedbackConstants.LONG_PRESS,
-                    android.view.HapticFeedbackConstants.FLAG_IGNORE_VIEW_SETTING));
-        }
 
         @JavascriptInterface public void compartir() {
             h.post(() -> {
