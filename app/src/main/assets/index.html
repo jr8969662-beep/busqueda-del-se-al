@@ -5,47 +5,76 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
 <title>Busca Señal</title>
 <style>
-:root{--fondo:#101a17;--panel:#1a2824;--linea:#2f433c;--texto:#f1f5ef;--suave:#a9bab2;--ambar:#ffb52e;--verde:#6fe39a;--rojo:#ff8a73}
+:root{--fondo:#101a17;--panel:#18241f;--alto:#24352e;--linea:#2d4038;--texto:#f3f6f1;--suave:#a3b5ac;--ambar:#ffb52e;--verde:#6fe39a;--rojo:#ff8a73}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
 body{background:var(--fondo);color:var(--texto);font:16px/1.35 Roboto,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden;user-select:none;-webkit-user-select:none}
-button{font:inherit;color:inherit;border:0;background:none;min-height:48px}
-button:active{opacity:.65}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;min-height:48px}
+button:active{opacity:.6}
+svg{display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 [hidden]{display:none!important}
-#senal{display:flex;align-items:center;gap:14px;padding:12px 16px 8px}
-#barras{display:flex;align-items:flex-end;gap:4px;height:38px;flex:none}
-#barras i{width:8px;border-radius:2px;background:var(--linea)}
-#barras i:nth-child(1){height:28%}#barras i:nth-child(2){height:52%}#barras i:nth-child(3){height:76%}#barras i:nth-child(4){height:100%}
+#senal{display:flex;align-items:center;gap:12px;padding:10px 6px 6px 16px}
+#barras{display:flex;align-items:flex-end;gap:3px;height:30px;flex:none}
+#barras i{width:6px;border-radius:1.5px;background:var(--linea)}
+#barras i:nth-child(1){height:30%}#barras i:nth-child(2){height:53%}#barras i:nth-child(3){height:76%}#barras i:nth-child(4){height:100%}
 #barras i.on{background:var(--verde)}
 #senal .t{flex:1;min-width:0}
-#titulo{font-size:25px;font-weight:700;line-height:1.1}
-#detalle{color:var(--suave);font-size:14px;margin-top:3px;min-height:19px}
-#graf{width:72px;height:38px;flex:none}
-#menuBtn{width:44px;font-size:26px;flex:none;margin-right:-10px}
-#aviso{margin:0 12px 6px;padding:9px 13px;border-radius:10px;background:#3b2d12;color:#ffe2a8;font-size:14.5px;display:flex;align-items:center;gap:10px}
+#titulo{font-size:20px;font-weight:700;line-height:1.15}
+#detalle{color:var(--suave);font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#detalle:empty{display:none}
+#graf{width:64px;height:28px;flex:none}
+#menuBtn{width:48px;display:grid;place-items:center;flex:none}
+#estado{display:flex;border-block:1px solid var(--linea)}
+#estado button{flex:1;min-width:0;text-align:left;padding:5px 8px 6px 16px;min-height:50px}
+#estado button+button{border-left:1px solid var(--linea)}
+#estado small{display:block;color:var(--suave);font-size:12.5px}
+#estado b{font-size:15px;font-weight:600;white-space:nowrap}
+#estado b::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px;background:var(--c,var(--suave))}
+#aviso{padding:8px 16px;background:#3b2d12;color:#ffe2a8;font-size:14px;display:flex;align-items:center;gap:12px}
 #aviso span{flex:1}
-#aviso button{background:var(--ambar);color:#241800;border-radius:8px;padding:0 14px;font-weight:700;min-height:44px}
-#zona{flex:1;position:relative;min-height:120px}
-#radar{position:absolute;inset:0;width:100%;height:100%}
-#zoom{position:absolute;right:12px;bottom:6px;display:flex;flex-direction:column;gap:8px}
-#zoom button{width:48px;height:48px;border-radius:50%;background:var(--panel);border:1px solid var(--linea);font-size:24px;line-height:1}
-#guia{padding:4px 16px 8px;text-align:center}
-#dist{font-size:44px;font-weight:700;line-height:1.05;color:var(--ambar);font-variant-numeric:tabular-nums}
-#dist.chico{font-size:21px;line-height:1.3;color:var(--texto)}
-#sub{color:var(--suave);font-size:15px;margin-top:2px;text-wrap:balance}
-.seg{display:flex;margin:0 12px 8px;background:var(--panel);border-radius:12px;padding:3px}
-.seg button{flex:1;border-radius:9px;color:var(--suave);font-size:14.5px;min-height:44px;padding:0 4px}
-.seg button[aria-pressed=true]{background:#34493f;color:var(--texto);font-weight:700}
-#abajo{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 12px 12px}
-#grabar{grid-column:1/-1;background:var(--verde);color:#08231a;font-weight:700;font-size:18px;border-radius:14px;min-height:56px}
-#grabar.si{background:transparent;border:2px solid var(--verde);color:var(--verde)}
-#abajo .sec{background:var(--panel);border:1px solid var(--linea);border-radius:12px;font-weight:600}
-#hoja{position:fixed;inset:0;background:var(--fondo);overflow:auto;padding:16px 18px 32px;z-index:5}
-#hoja h1{font-size:24px;margin:4px 0 14px}
-#hoja h2{font-size:17px;margin:20px 0 4px}
-#hoja p{color:#d3ddd7}
-#hoja .b{display:block;width:100%;border-radius:12px;background:var(--panel);border:1px solid var(--linea);font-weight:600;margin-top:20px}
-#hoja .rojo{color:var(--rojo)}
+#aviso button{background:var(--ambar);color:#241800;border-radius:8px;padding:0 14px;font-weight:700;min-height:44px;flex:none}
+#zona{flex:1;position:relative;min-height:150px}
+#lienzo{position:absolute;inset:0;width:100%;height:100%}
+#vista{position:absolute;left:12px;top:10px;width:56px;height:54px;border-radius:12px;background:var(--alto);display:grid;place-items:center;align-content:center;gap:1px;font-size:12px;font-weight:600;z-index:1}
+#zoom{position:absolute;right:12px;bottom:8px;display:flex;flex-direction:column;gap:8px}
+#zoom button{width:48px;height:48px;border-radius:50%;background:var(--alto);display:grid;place-items:center}
+#guia{padding:2px 16px 10px;text-align:center}
+#giro{font-size:19px;font-weight:600}
+#dist{font-size:46px;font-weight:700;line-height:1.05;font-variant-numeric:tabular-nums}
+#dist.chico{font-size:20px;line-height:1.3}
+#sub{color:var(--suave);font-size:14px;text-wrap:balance}
+#opciones{display:flex;border-top:1px solid var(--linea)}
+#opciones button{flex:1;min-width:0;text-align:left;padding:7px 10px 8px 16px;display:flex;align-items:center;gap:6px}
+#opciones button+button{border-left:1px solid var(--linea)}
+#opciones span{flex:1;min-width:0}
+#opciones small{display:block;color:var(--suave);font-size:12.5px}
+#opciones b{font-weight:600;font-size:15px;white-space:nowrap}
+#opciones svg{flex:none;color:var(--suave)}
+#abajo{display:flex;gap:8px;padding:10px 12px 12px;background:var(--panel);border-top:1px solid var(--linea)}
+#grabar{flex:1;background:var(--verde);color:#08231a;font-weight:700;font-size:16.5px;border-radius:12px;min-height:58px;line-height:1.15}
+#grabar.si{background:var(--alto);color:var(--texto)}
+#grabar.si::before{content:"";display:inline-block;width:12px;height:12px;border-radius:2px;background:var(--rojo);margin-right:9px;vertical-align:-1px}
+#abajo .sec{width:72px;background:var(--alto);border-radius:12px;font-weight:600;font-size:12.5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+#abajo .sos{background:#4a231b;color:#ffd5cb}
+#velo{position:fixed;inset:0;background:#000a;z-index:4}
+#menuInf{position:fixed;left:0;right:0;bottom:0;background:var(--panel);border-radius:18px 18px 0 0;padding:18px 0 14px;z-index:5}
+#menuInf h2{font-size:18px;padding:0 20px 8px}
+#menuInf button{display:flex;width:100%;text-align:left;align-items:center;gap:14px;padding:10px 20px}
+#menuInf button span{flex:1}
+#menuInf button b{display:block;font-weight:600}
+#menuInf button small{color:var(--suave);font-size:14px}
+#menuInf button i{width:22px;height:22px;border-radius:50%;border:2px solid var(--suave);flex:none}
+#menuInf button[aria-pressed=true] i{border:7px solid var(--verde)}
+#menuInf dl{padding:0 20px;display:grid;grid-template-columns:auto 1fr;gap:9px 18px}
+#menuInf dt{color:var(--suave)}#menuInf dd{margin:0;text-align:right;font-weight:600}
+#menuInf p{padding:14px 20px 4px;color:#cfdbd4;font-size:14.5px}
+#hoja{position:fixed;inset:0;background:var(--fondo);overflow:auto;padding:0 20px 32px;z-index:6}
+#hoja header{position:sticky;top:0;background:var(--fondo);display:flex;align-items:center;gap:8px;margin-left:-14px;padding:8px 0}
+#hoja header button{width:48px;display:grid;place-items:center}
+#hoja h1{font-size:20px}
+#hoja h2{font-size:17px;margin:18px 0 4px}
+#hoja p{color:#cfdbd4}
+#borrar{display:block;width:100%;border-radius:12px;background:var(--alto);color:var(--rojo);font-weight:600;margin-top:26px}
 #ver{color:var(--suave);margin-top:18px;font-size:14px}
 </style>
 </head>
@@ -54,149 +83,235 @@ button:active{opacity:.65}
   <div id="barras" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <div class="t"><div id="titulo" role="status">Midiendo…</div><div id="detalle"></div></div>
   <canvas id="graf" aria-hidden="true"></canvas>
-  <button id="menuBtn" aria-label="Ayuda y opciones">⋮</button>
+  <button id="menuBtn" aria-label="Ayuda y opciones"><svg width="24" height="24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.1.9-1.1 1.8M12 16.8v.1"/></svg></button>
 </header>
+<div id="estado">
+  <button id="gpsBtn"><small>GPS</small><b id="gps">Buscando</b></button>
+  <button id="bruBtn"><small>Brújula</small><b id="bru">Buscando</b></button>
+</div>
 <div id="aviso" hidden><span></span><button></button></div>
 <main id="zona">
-  <canvas id="radar" aria-label="Tu recorrido visto desde arriba"></canvas>
-  <div id="zoom"><button id="mas" aria-label="Acercar">+</button><button id="menos" aria-label="Alejar">−</button></div>
+  <button id="vista"><svg width="24" height="24"></svg><span></span></button>
+  <canvas id="lienzo"></canvas>
+  <div id="zoom" hidden><button id="mas" aria-label="Acercar"><svg width="24" height="24"><path d="M12 5v14M5 12h14"/></svg></button><button id="menos" aria-label="Alejar"><svg width="24" height="24"><path d="M5 12h14"/></svg></button></div>
 </main>
-<section id="guia"><div id="dist" class="chico"></div><div id="sub"></div></section>
-<div class="seg" id="via" hidden><button data-v="camino">Por donde vine</button><button data-v="directo">En línea recta</button></div>
-<div class="seg" id="modo"><button data-v="ultimo">Última señal</button><button data-v="cerca">Más cercana</button><button data-v="fuerte">Más fuerte</button></div>
+<section id="guia"><div id="giro"></div><div id="dist" class="chico"></div><div id="sub"></div></section>
+<div id="opciones" hidden>
+  <button id="opDestino"><span><small>Destino</small><b></b></span><svg width="20" height="20"><path d="M5 8l5 5 5-5"/></svg></button>
+  <button id="opVia"><span><small>Camino</small><b></b></span><svg width="20" height="20"><path d="M5 8l5 5 5-5"/></svg></button>
+</div>
 <footer id="abajo">
   <button id="grabar">Guardar mi recorrido</button>
-  <button class="sec" id="compartir">Mandar ubicación</button>
-  <button class="sec" id="emergencia">Marcar 911</button>
+  <button class="sec" id="compartir"><svg width="24" height="24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg>Ubicación</button>
+  <button class="sec sos" id="emergencia"><svg width="24" height="24"><path d="M6 3h3l2 5-2.500 1.500a12 12 0 0 0 6 6L16 13l5 2v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3z"/></svg>911</button>
 </footer>
+<div id="velo" hidden></div><div id="menuInf" role="dialog" hidden></div>
 
 <div id="hoja" hidden>
-  <h1>Cómo usarla</h1>
+  <header><button id="cerrar" aria-label="Volver"><svg width="24" height="24"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Cómo usarla</h1></header>
   <h2>Antes de entrar al monte</h2>
-  <p>Tocá «Guardar mi recorrido» mientras todavía tenés señal, y esperá a que aparezca tu ubicación. Podés apagar la pantalla: sigue guardando y vibra cuando la señal se pierde o vuelve.</p>
+  <p>Tocá «Guardar mi recorrido» mientras todavía tenés señal, y esperá a que el GPS esté en verde. Podés apagar la pantalla: sigue guardando y vibra cuando la señal se pierde o vuelve.</p>
   <h2>Si te quedás sin señal</h2>
-  <p>Seguí la flecha amarilla. «Por donde vine» te lleva por tu mismo camino. «En línea recta» no sabe si hay ríos, barrancos o alambrados en el medio.</p>
-  <h2>En el dibujo</h2>
-  <p>Los puntos verdes llenos son lugares donde hubo señal. Los círculos rojos vacíos, donde no hubo.</p>
+  <p>Girá hasta que la flecha apunte hacia arriba y se ponga verde: esa es la dirección. «Por donde vine» te lleva por tu mismo camino. «En línea recta» no sabe si hay ríos, barrancos o alambrados en el medio.</p>
+  <h2>La brújula</h2>
+  <p>El número de arriba es hacia dónde apunta el teléfono. El aro amarillo del borde marca la señal. Alejala de imanes, parlantes y del auto. Si dice «imprecisa», mové el teléfono dibujando un 8 en el aire.</p>
+  <h2>El mapa de tu recorrido</h2>
+  <p>Se abre con el botón «Mapa». Los puntos verdes llenos son lugares donde hubo señal; los círculos rojos vacíos, donde no hubo.</p>
   <h2>Lo que no puede hacer</h2>
   <p>El teléfono solo mide la señal del lugar donde estás. La app no conoce lugares por los que no pasaste grabando, y no asegura que la señal siga estando.</p>
   <h2>En una emergencia</h2>
   <p>Probá llamar al 911 aunque diga «sin señal»: el teléfono puede usar la red de otra empresa. Si estás perdido y no tenés un rastro que seguir, suele ser más seguro quedarte en un lugar visible que caminar buscando señal.</p>
   <h2>Privacidad</h2>
   <p>La app no usa internet. Tu recorrido queda solo en este teléfono.</p>
-  <button class="b rojo" id="borrar">Borrar los recorridos guardados</button>
-  <button class="b" id="cerrar">Volver</button>
+  <button id="borrar">Borrar los recorridos guardados</button>
   <div id="ver"></div>
 </div>
 <script>
-const T=window.Telefono, $=s=>document.querySelector(s);
-let E=null, rumbo=null, calidad=3, pts=[], rev=-1, hist=[], via='camino', modo='ultimo', zoom=0, confirmar=0;
+const T=window.Telefono,$=s=>document.querySelector(s);
+const C={linea:'#2d4038',tenue:'#5b7067',suave:'#a3b5ac',texto:'#f3f6f1',ambar:'#ffb52e',verde:'#6fe39a',rojo:'#ff8a73',fondo:'#101a17'};
+let E=null,rumbo=null,calidad=3,iman=false,pts=[],rev=-1,hist=[],via='camino',modo='ultimo',vista='brujula',zoom=0,confirmar=0;
+let vRumbo=null,vGuia=null,cuadro=0,antes=0,derecho=false;   // valores suavizados que se dibujan
 try{modo=localStorage.modo||modo;via=localStorage.via||via}catch(e){}
+const DEST={ultimo:['Última señal','Donde tuviste señal por última vez','hasta donde tuviste señal por última vez'],cerca:['Más cercana','El lugar con señal que te queda más cerca','hasta el lugar con señal más cercano'],fuerte:['Más fuerte','El de mejor señal, sin irse demasiado lejos','hasta el lugar con mejor señal']};
+const VIAS={camino:['Por donde vine','Vuelve por tu mismo recorrido'],directo:['En línea recta','Más corto, pero no sabe qué hay en el medio']};
 const metros=m=>m<1000?Math.round(m/(m<100?1:5))*(m<100?1:5)+' m':(m/1000).toFixed(m<10000?1:0).replace('.',',')+' km';
-const hace=t=>{const m=Math.max(0,Math.round((Date.now()-t)/60000));return m<1?'recién':m<60?`hace ${m} min`:m<1440?`hace ${Math.round(m/60)} h`:`hace ${Math.round(m/1440)} ${Math.round(m/1440)==1?'día':'días'}`};
+const hace=t=>{const m=Math.max(0,Math.round((Date.now()-t)/60000)),d=Math.round(m/1440);return m<1?'recién':m<60?`hace ${m} min`:m<1440?`hace ${Math.round(m/60)} h`:`hace ${d} ${d==1?'día':'días'}`};
 const txt=(s,t)=>{const e=$(s);if(e.textContent!==t)e.textContent=t};
+const dif=(a,b)=>((a-b)%360+540)%360-180;
+const cardinal=g=>['N','NE','E','SE','S','SO','O','NO'][Math.round(g/45)%8];
 
 function aviso(t,b,f){const a=$('#aviso');a.hidden=!t;if(!t)return;txt('#aviso span',t);const k=$('#aviso button');k.hidden=!b;k.textContent=b||'';k.onclick=f}
+const usaCamino=()=>!!(E&&E.guia&&E.guia.hayCamino&&via==='camino');
+const llego=()=>E.guia.metros<Math.max(12,Math.min(35,E.pos.precision));
+/** Hay una dirección que mostrar: sin señal, con GPS y con destino. */
+const guiando=()=>!!(E&&E.permiso&&E.pos&&E.guia&&!E.senal&&!llego());
+/** Hacia dónde mira el teléfono; sin brújula vale el rumbo de la marcha. */
+const frente=()=>rumbo!=null?rumbo:E&&E.pos&&E.pos.rumbo!=null?E.pos.rumbo:null;
 
 const App={
-  estado(e){
+  estado(e,mismo){
     E=e;
     if(e.revision!==rev){pts=[];rev=e.revision}
     if(e.puntos>pts.length)pts=pts.concat(JSON.parse(T.puntos(pts.length)));
-    hist.push(e.senal?e.dbm:null);if(hist.length>60)hist.shift();
-    // señal
-    const s=e.senal;
-    txt('#titulo',!e.permiso||!e.listo?'Midiendo…':s?'Hay señal':'Sin señal');
-    $('#titulo').style.color=e.permiso&&e.listo?(s?'var(--verde)':'var(--rojo)'):'';
-    const niv=s?Math.max(1,e.nivel):0;
-    document.querySelectorAll('#barras i').forEach((b,i)=>b.classList.toggle('on',i<niv));
-    const v=hist.filter(x=>x!=null),pr=a=>a.reduce((x,y)=>x+y,0)/a.length;
-    let ten='';
+    if(!mismo){hist.push(e.senal?e.dbm:null);if(hist.length>60)hist.shift()}
+    const s=e.senal,ok=e.permiso&&e.listo;
+    txt('#titulo',!ok?'Midiendo…':s?'Hay señal':'Sin señal');
+    $('#titulo').style.color=ok?(s?C.verde:C.rojo):'';
+    document.querySelectorAll('#barras i').forEach((b,i)=>b.classList.toggle('on',s&&i<Math.max(1,e.nivel)));
+    const v=hist.filter(x=>x!=null),pr=a=>a.reduce((x,y)=>x+y,0)/a.length;let ten='';
     if(s&&v.length>=16){const d=pr(v.slice(-5))-pr(v.slice(-15,-5));ten=d>=4?'mejorando':d<=-4?'bajando':''}
-    txt('#detalle',s?[ten,e.red,e.empresa,e.dbm!=null?`−${-e.dbm}\u00a0dBm`:''].filter(Boolean).join(' · '):'');
-    // avisos, el más importante primero
+    txt('#detalle',s?[ten,e.red,e.empresa,e.dbm!=null?`−${-e.dbm} dBm`:''].filter(Boolean).join(' · '):'');
+    $('#graf').hidden=!s;
+    // GPS y brújula
+    const p=e.pos,viejo=p&&p.edad>12;
+    txt('#gps',!e.permiso?'Sin permiso':!e.gps?'Apagado':!p?'Buscando':viejo?'Sin respuesta':`± ${p.precision} m`);
+    $('#gps').style.setProperty('--c',!e.permiso||!e.gps||viejo?C.rojo:!p?C.suave:p.precision<=8?C.verde:p.precision<=20?C.ambar:C.rojo);
+    estadoBrujula();
     if(!e.permiso)aviso('Falta el permiso de ubicación precisa. Sin eso no puede medir ni guiarte.','Permitir',()=>T.permisos());
     else if(!e.gps)aviso('La ubicación del teléfono está apagada.','Prender',()=>T.ajustesGps());
     else if(e.avion)aviso('Está en modo avión: sacalo para poder medir la señal.');
     else if(!e.chip)aviso('No hay un chip puesto: no se puede medir tu señal.');
     else if(e.listo&&!s&&e.otras)aviso('Se detecta una antena, quizás de otra empresa. El 911 podría funcionar desde acá.');
-    else if(e.pos&&e.pos.edad>20)aviso(`Sin GPS desde hace ${e.pos.edad<90?e.pos.edad+' s':Math.round(e.pos.edad/60)+' min'}. Buscá un claro con cielo abierto.`);
-    else if(rumbo!=null&&calidad<=1)aviso('La brújula está imprecisa: mové el teléfono dibujando un 8 en el aire.');
+    else if(p&&p.edad>20)aviso(`Sin GPS desde hace ${p.edad<90?p.edad+' s':Math.round(p.edad/60)+' min'}. Buscá un claro con cielo abierto.`);
+    else if(rumbo!=null&&iman)aviso('Hay metal o un imán cerca: la brújula puede marcar mal. Alejate del auto o sacá la funda.');
+    else if(rumbo!=null&&calidad<=1)aviso('Brújula imprecisa: mové el teléfono dibujando un 8 en el aire.');
     else aviso('');
-    // guía
-    const g=e.guia,d=$('#dist');
-    $('#via').hidden=!(g&&g.hayCamino&&!s);
-    $('#modo').hidden=!g;
-    let gr='',ch=true,sb='';
-    if(!e.permiso){gr='';sb=''}
-    else if(!e.pos){gr='Buscando tu ubicación';sb=e.satelites?`${e.satelites} satélites a la vista. Quedate a cielo abierto.`:'Puede tardar unos minutos sin internet. Quedate a cielo abierto.'}
-    else if(!g){
-      gr=e.grabando?(s?'Recorrido en marcha':'Todavía no hay a dónde volver'):'Todavía no guardaste lugares con señal';
-      sb=e.grabando?(s?'Los lugares con señal se van marcando solos.':'No hubo señal desde que empezaste a guardar. Probá en un lugar más alto y despejado.'):'Tocá el botón verde antes de alejarte de la señal.'}
-    else{
-      const m=usaCamino()?g.metrosCamino:g.metros;
-      if(g.metros<Math.max(15,Math.min(40,e.pos.precision))){gr=s?'Estás en un lugar con señal':'Llegaste: acá hubo señal';sb=s?'':'Levantá el teléfono, girá despacio y esperá un minuto.'}
-      else{ch=false;gr=metros(m);
-        sb=`${{ultimo:'hasta donde tuviste señal por última vez',cerca:'hasta el lugar con señal más cercano',fuerte:'hasta el lugar con mejor señal'}[modo]}, ${hace(g.t)}`}
-    }
-    d.classList.toggle('chico',ch);txt('#dist',gr);txt('#sub',sb);
-    const b=$('#grabar');b.classList.toggle('si',e.grabando);
-    txt('#grabar',e.grabando?'Terminar recorrido':'Guardar mi recorrido');b.disabled=!e.permiso;b.style.opacity=e.permiso?1:.4;
-    $('#zoom').hidden=!e.pos;
-    marcar();grafico();dibujar();
+    textos();
+    const g=e.guia;
+    $('#opciones').hidden=!g||s;
+    if(g){txt('#opDestino b',DEST[modo][0]);txt('#opVia b',usaCamino()?VIAS.camino[0]:VIAS.directo[0]);$('#opVia').disabled=!g.hayCamino;$('#opVia svg').style.visibility=g.hayCamino?'':'hidden'}
+    const b=$('#grabar');b.classList.toggle('si',e.grabando);b.disabled=!e.permiso;b.style.opacity=e.permiso?1:.4;
+    txt('#grabar',e.grabando?'Terminar recorrido':'Guardar mi recorrido');
+    $('#zoom').hidden=vista!=='mapa'||!p;
+    if(!$('#menuInf').hidden&&detalle)detalle();
+    grafico();mover();
   },
-  rumbo(r,c){rumbo=r;calidad=c;dibujar()}
+  rumbo(r,c,i){const cambio=c!==calidad||i!==iman||rumbo==null;rumbo=r;calidad=c;iman=i;if(cambio&&E)estadoBrujula();mover()}
 };
-function usaCamino(){return E&&E.guia&&E.guia.hayCamino&&!E.senal&&via==='camino'}
-function marcar(){for(const[k,v]of[['#via',via],['#modo',modo]])document.querySelectorAll(k+' button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v))}
+function estadoBrujula(){
+  const sin=rumbo==null;
+  txt('#bru',sin?(E&&E.pos&&E.pos.rumbo!=null?'Por la marcha':'No disponible'):iman?'Con interferencia':calidad<=1?'Imprecisa':calidad==2?'Aceptable':'Precisa');
+  $('#bru').style.setProperty('--c',sin?C.suave:iman||calidad<=1?C.rojo:calidad==2?C.ambar:C.verde);
+}
+function textos(){
+  const e=E,g=e.guia,s=e.senal,d=$('#dist');let gr='',ch=true,sb='';
+  if(e.permiso){
+    if(!e.pos){gr='Buscando tu ubicación';sb=e.satelites?`${e.satelites} satélites a la vista. Quedate a cielo abierto.`:'Sin internet puede tardar unos minutos. Quedate a cielo abierto.'}
+    else if(s){gr=e.grabando?'Recorrido en marcha':'Estás en un lugar con señal';sb=e.grabando?'Los lugares con señal se marcan solos.':'Tocá el botón verde antes de alejarte.'}
+    else if(!g){gr='Todavía no hay a dónde volver';sb=e.grabando?'No hubo señal desde que empezaste a guardar. Probá en un lugar más alto y despejado.':'No hay lugares con señal guardados.'}
+    else if(llego()){gr='Llegaste: acá hubo señal';sb='Levantá el teléfono, girá despacio y esperá un minuto.'}
+    else{ch=false;gr=metros(usaCamino()?g.metrosCamino:g.metros);sb=`${DEST[modo][2]}, ${hace(g.t)}`}
+  }
+  d.classList.toggle('chico',ch);txt('#dist',gr);txt('#sub',sb);
+}
+function giroTexto(){
+  const f=frente();let t='';
+  if(guiando()){
+    if(f==null)t='Caminá unos pasos para saber hacia dónde vas';
+    else{const a=dif(vGuia,vRumbo),m=Math.abs(a);
+      const d=derecho?m<18:m<10; // margen distinto para que no parpadee
+      if(d&&!derecho)T.toque();derecho=d;
+      t=d?'Seguí derecho':m>150?'Date vuelta':`Girá ${m<40?'un poco ':''}a la ${a>0?'derecha':'izquierda'}`}
+  }else derecho=false;
+  txt('#giro',t);$('#giro').hidden=!t;$('#giro').style.color=derecho?C.verde:C.ambar;
+}
+/** Acerca los valores dibujados a los medidos, para que la aguja no tiemble ni pegue saltos. */
+function mover(){if(!cuadro){antes=performance.now();cuadro=requestAnimationFrame(paso)}}
+function paso(ahora){
+  cuadro=0;if(!E)return;
+  const k=1-Math.exp(-Math.min(100,Math.max(8,ahora-antes))/110);antes=ahora;
+  const f=frente()??0,g=guiando()?(usaCamino()?E.guia.rumboCamino:E.guia.rumbo):null;let sigue=false;
+  const ir=(v,a)=>{if(a==null)return null;if(v==null)return a;const d=dif(a,v);if(Math.abs(d)<.15)return a;sigue=true;return(v+d*k+360)%360};
+  vRumbo=ir(vRumbo,f);vGuia=ir(vGuia,g);
+  giroTexto();dibujar();
+  if(sigue)cuadro=requestAnimationFrame(paso);
+}
 function lienzo(c){const r=devicePixelRatio||1,w=c.clientWidth,h=c.clientHeight;if(c.width!==Math.round(w*r)||c.height!==Math.round(h*r)){c.width=Math.round(w*r);c.height=Math.round(h*r)}const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);x.clearRect(0,0,w,h);return[x,w,h]}
 function grafico(){
-  const[x,w,h]=lienzo($('#graf'));x.lineWidth=2;x.lineJoin='round';x.strokeStyle='#6fe39a';x.beginPath();let on=false;
-  hist.forEach((v,i)=>{if(v==null){on=false;return}const X=w-(hist.length-1-i)*w/59,Y=h-2-(Math.max(-125,Math.min(-65,v))+125)/60*(h-4);on?x.lineTo(X,Y):x.moveTo(X,Y);on=true});x.stroke();
+  if(!E.senal)return;
+  const[x,w,h]=lienzo($('#graf'));x.lineWidth=2;x.lineJoin='round';x.strokeStyle=C.verde;x.beginPath();let on=false;
+  hist.forEach((v,i)=>{if(v==null){on=false;return}const X=w-1-(hist.length-1-i)*w/59,Y=h-2-(Math.max(-125,Math.min(-65,v))+125)/60*(h-4);on?x.lineTo(X,Y):x.moveTo(X,Y);on=true});x.stroke();
 }
-const PASOS=[25,50,100,200,500,1000,2000,5000,10000,20000,50000];
-let radio=100;
-function dibujar(){
-  const[x,w,h]=lienzo($('#radar'));if(!E||!E.permiso)return;
-  const cx=w/2,cy=h/2,R=Math.min(w,h)/2-20,p=E.pos,g=E.guia;if(R<30)return;
-  const giro=rumbo!=null?rumbo:p&&p.rumbo!=null?p.rumbo:0,a0=-giro*Math.PI/180;
-  // escala: que entre el destino
+const rad=g=>g*Math.PI/180,letra=(x,t,f,c)=>{x.font=f+' Roboto,sans-serif';x.fillStyle=c};
+function flecha(x,cx,cy,g,t,color){x.save();x.translate(cx,cy);x.rotate(rad(g));x.beginPath();x.moveTo(0,-t);x.lineTo(t*.62,t*.72);x.lineTo(0,t*.4);x.lineTo(-t*.62,t*.72);x.closePath();x.lineJoin='round';x.strokeStyle=C.fondo;x.lineWidth=6;x.stroke();x.fillStyle=color;x.fill();x.restore()}
+function dibujar(){if(vista==='brujula')brujula();else mapa()}
+
+function brujula(){
+  const[x,w,h]=lienzo($('#lienzo'));if(!E.permiso)return;
+  const hay=frente()!=null,R=Math.min(w/2-14,(h-54)/2),cx=w/2,cy=48+R+Math.max(0,h-54-2*R)/2,ty=cy-R-28;if(R<45)return;
+  x.textAlign='center';x.textBaseline='middle';
+  // lectura e índice fijo: hacia dónde apunta el teléfono
+  if(hay){const n=Math.round(vRumbo)%360;letra(x,0,'700 21px',C.texto);x.fillText(`${n}° ${cardinal(n)}`,cx,ty)}
+  else{letra(x,0,'14px',C.suave);x.fillText('Sin brújula: arriba es el norte',cx,ty)}
+  x.beginPath();x.moveTo(cx,cy-R+3);x.lineTo(cx-8,cy-R-11);x.lineTo(cx+8,cy-R-11);x.closePath();x.fillStyle=derecho?C.verde:C.texto;x.fill();
+  // cuánto falta girar
+  const g=vGuia!=null?dif(vGuia,vRumbo):null;
+  x.lineWidth=5;x.strokeStyle=C.linea;x.beginPath();x.arc(cx,cy,R-4,0,7);x.stroke();
+  if(g!=null){x.strokeStyle=derecho?C.verde:C.ambar;x.beginPath();x.arc(cx,cy,R-4,rad(-90),rad(g-90),g<0);x.stroke()}
+  // cuadrante que gira con el norte
+  x.save();x.translate(cx,cy);x.rotate(rad(-vRumbo));
+  const paso=R<95?10:5,q=Math.max(12,Math.min(24,R*.155));
+  for(let a=0;a<360;a+=paso){const may=a%30===0;x.save();x.rotate(rad(a));x.strokeStyle=may?C.texto:C.tenue;x.lineWidth=may?2.2:1.4;x.beginPath();x.moveTo(0,-R+12);x.lineTo(0,-R+(may?24:19));x.stroke();
+    if(a%90===0){letra(x,0,`700 ${q}px`,a?C.texto:C.rojo);x.fillText('NESO'[a/90],0,-R+28+q/2)}
+    else if(may&&R>=105){letra(x,0,'12.5px',C.suave);x.fillText(a,0,-R+35)}
+    x.restore()}
+  x.restore();
+  if(g!=null){
+    const a=rad(g-90),mx=cx+Math.cos(a)*(R-4),my=cy+Math.sin(a)*(R-4);
+    x.beginPath();x.arc(mx,my,9,0,7);x.fillStyle=C.fondo;x.fill();x.lineWidth=4;x.strokeStyle=derecho?C.verde:C.ambar;x.stroke();
+    flecha(x,cx,cy,g,R*.42,derecho?C.verde:C.ambar);
+  }else{x.strokeStyle=C.tenue;x.lineWidth=2;x.beginPath();x.moveTo(cx-10,cy);x.lineTo(cx+10,cy);x.moveTo(cx,cy-10);x.lineTo(cx,cy+10);x.stroke()}
+}
+
+const PASOS=[25,50,100,200,500,1000,2000,5000,10000,20000,50000];let radio=100;
+function mapa(){
+  const[x,w,h]=lienzo($('#lienzo'));if(!E.permiso)return;
+  const cx=w/2,cy=h/2,R=Math.min(w,h)/2-18,p=E.pos,g=E.guia;if(R<30)return;
+  const a0=rad(-vRumbo);x.textBaseline='middle';
   let i=PASOS.findIndex(q=>q>=(g?g.metros*1.12:80));if(i<0)i=PASOS.length-1;
   i=Math.max(0,Math.min(PASOS.length-1,i+zoom));radio=PASOS[i];const k=R/radio;
-  x.strokeStyle='#2f433c';x.lineWidth=1.5;for(const f of[.5,1]){x.beginPath();x.arc(cx,cy,R*f,0,7);x.stroke()}
-  x.fillStyle='#a9bab2';x.font='13px Roboto,sans-serif';x.textAlign='left';x.textBaseline='middle';
-  x.fillText('radio '+metros(radio),14,h-10);
-  // norte
-  const nx=cx+Math.sin(a0)*R,ny=cy-Math.cos(a0)*R;
-  x.beginPath();x.arc(nx,ny,13,0,7);x.fillStyle='#101a17';x.fill();x.strokeStyle='#a9bab2';x.stroke();
-  x.fillStyle='#f1f5ef';x.font='700 14px Roboto,sans-serif';x.textAlign='center';x.fillText('N',nx,ny+.5);
-  if(rumbo==null&&!(p&&p.rumbo!=null)){x.font='13px Roboto,sans-serif';x.fillStyle='#a9bab2';x.fillText('Sin brújula: arriba es el norte',cx,8)}
+  x.strokeStyle=C.linea;x.lineWidth=1.5;for(const f of[.5,1]){x.beginPath();x.arc(cx,cy,R*f,0,7);x.stroke()}
+  letra(x,0,'13px',C.suave);x.textAlign='left';x.fillText('radio '+metros(radio),14,h-10);
+  x.textAlign='center';const nx=cx+Math.sin(a0)*R,ny=cy-Math.cos(a0)*R;
+  x.beginPath();x.arc(nx,ny,13,0,7);x.fillStyle=C.fondo;x.fill();x.strokeStyle=C.tenue;x.stroke();letra(x,0,'700 14px',C.rojo);x.fillText('N',nx,ny+.5);
   if(!p)return;
-  const cl=Math.cos(p.lat*Math.PI/180),ca=Math.cos(a0),sa=Math.sin(a0);
+  const cl=Math.cos(rad(p.lat)),ca=Math.cos(a0),sa=Math.sin(a0);
   const pos=(la,lo)=>{const e=(lo-p.lon)*111195*cl*k,n=(la-p.lat)*111195*k;return[cx+e*ca+n*sa,cy+e*sa-n*ca]};
   x.save();x.beginPath();x.arc(cx,cy,R,0,7);x.clip();
-  // línea del rastro
-  x.strokeStyle='#5a7268';x.lineWidth=2;x.lineJoin='round';x.beginPath();
-  const xy=pts.map(q=>pos(q[0],q[1]));
-  xy.forEach((q,j)=>pts[j][4]?x.moveTo(q[0],q[1]):x.lineTo(q[0],q[1]));x.stroke();
-  // puntos, sin encimarlos
+  // margen de error del GPS
+  x.beginPath();x.arc(cx,cy,p.precision*k,0,7);x.fillStyle='#a3b5ac22';x.fill();
+  x.strokeStyle=C.tenue;x.lineWidth=2;x.lineJoin='round';x.beginPath();
+  const xy=pts.map(q=>pos(q[0],q[1]));xy.forEach((q,j)=>pts[j][4]?x.moveTo(q[0],q[1]):x.lineTo(q[0],q[1]));x.stroke();
   let ux=-99,uy=-99,us=-1;
   xy.forEach((q,j)=>{const s=pts[j][2];if(s===us&&Math.hypot(q[0]-ux,q[1]-uy)<9)return;ux=q[0];uy=q[1];us=s;
     if(ux<-9||uy<-9||ux>w+9||uy>h+9)return;x.beginPath();x.arc(ux,uy,s?2.6+pts[j][3]*.6:3.2,0,7);
-    if(s){x.fillStyle='#6fe39a';x.fill()}else{x.fillStyle='#101a17';x.fill();x.strokeStyle='#ff8a73';x.lineWidth=1.6;x.stroke()}});
+    if(s){x.fillStyle=C.verde;x.fill()}else{x.fillStyle=C.fondo;x.fill();x.strokeStyle=C.rojo;x.lineWidth=1.6;x.stroke()}});
   x.restore();
-  const lejos=g&&g.metros>=Math.max(15,Math.min(40,p.precision));
-  if(g){let[tx,ty]=pos(g.lat,g.lon);const d=Math.hypot(tx-cx,ty-cy);if(d<=R){x.beginPath();x.arc(tx,ty,10,0,7);x.strokeStyle='#ffb52e';x.lineWidth=3;x.stroke()}}
-  // vos: flecha hacia la señal
-  if(lejos){
-    const r=((usaCamino()?g.rumboCamino:g.rumbo)-giro)*Math.PI/180;
-    x.save();x.translate(cx,cy);x.rotate(r);x.beginPath();x.moveTo(0,-46);x.lineTo(25,26);x.lineTo(0,13);x.lineTo(-25,26);x.closePath();
-    x.fillStyle='#ffb52e';x.strokeStyle='#101a17';x.lineWidth=5;x.lineJoin='round';x.stroke();x.fill();x.restore();
-  }else{x.beginPath();x.arc(cx,cy,9,0,7);x.fillStyle='#f1f5ef';x.strokeStyle='#101a17';x.lineWidth=4;x.stroke();x.fill()}
+  if(vGuia!=null){const[tx,ty]=pos(g.lat,g.lon);if(Math.hypot(tx-cx,ty-cy)<=R){x.beginPath();x.arc(tx,ty,10,0,7);x.strokeStyle=C.ambar;x.lineWidth=3;x.stroke()}
+    flecha(x,cx,cy,dif(vGuia,vRumbo),Math.min(30,R*.28),derecho?C.verde:C.ambar)}
+  else{x.beginPath();x.arc(cx,cy,8,0,7);x.fillStyle=C.texto;x.strokeStyle=C.fondo;x.lineWidth=4;x.stroke();x.fill()}
 }
-document.querySelectorAll('#via button').forEach(b=>b.onclick=()=>{via=b.dataset.v;try{localStorage.via=via}catch(e){}if(E)App.estado2()});
-document.querySelectorAll('#modo button').forEach(b=>b.onclick=()=>{modo=b.dataset.v;zoom=0;try{localStorage.modo=modo}catch(e){}T.modo(modo);marcar()});
-App.estado2=()=>{hist.pop();App.estado(E)};
+
+// ---------- Controles ----------
+let detalle=null;
+function abrir(t){$('#menuInf').innerHTML=t;$('#menuInf').hidden=$('#velo').hidden=false}
+function cerrar(){$('#menuInf').hidden=$('#velo').hidden=true;detalle=null}
+$('#velo').onclick=cerrar;
+function elegir(titulo,ops,act,f){
+  abrir(`<h2>${titulo}</h2>`+Object.entries(ops).map(([k,o])=>`<button data-k="${k}" aria-pressed="${k===act}"><span><b>${o[0]}</b><small>${o[1]}</small></span><i></i></button>`).join(''));
+  document.querySelectorAll('#menuInf button').forEach(b=>b.onclick=()=>{f(b.dataset.k);cerrar()});
+}
+const guardar=(k,v)=>{try{localStorage[k]=v}catch(e){}};
+$('#opDestino').onclick=()=>elegir('¿Hacia dónde ir?',DEST,modo,k=>{modo=k;zoom=0;guardar('modo',k);T.modo(k);txt('#opDestino b',DEST[k][0])});
+$('#opVia').onclick=()=>elegir('¿Por qué camino?',VIAS,via,k=>{via=k;guardar('via',k);App.estado(E,true)});
+$('#gpsBtn').onclick=()=>{detalle=()=>{const p=E.pos,f=(a,b)=>`<dt>${a}</dt><dd>${b}</dd>`;
+  abrir('<h2>GPS</h2><dl>'+f('Precisión',p?`± ${p.precision} m`:'Buscando')+f('Satélites en uso',`${E.satUsados} de ${E.satelites}`)+f('Doble frecuencia',E.doble?'Sí':'No detectada')
+  +(p?f('Coordenadas',`${p.lat.toFixed(6)}, ${p.lon.toFixed(6)}`)+(p.altura!=null?f('Altura',`${p.altura} m`):'')+(p.esGps?'':f('Origen','Ubicación aproximada del sistema')):'')+'</dl><p>Para mejorarla: cielo abierto, teléfono en la mano y unos segundos quieto. Bajo árboles tupidos o en una quebrada siempre empeora.</p>')};if(E)detalle()};
+$('#bruBtn').onclick=()=>abrir('<h2>Brújula</h2><p>Para calibrarla, mové el teléfono dibujando un 8 en el aire unos segundos, girando también la muñeca. Hacelo lejos del auto, parlantes, alambrados y fundas con imán.</p><p>Marca el norte verdadero, el mismo de los mapas.</p>');
+function verVista(){const m=vista==='mapa';txt('#vista span',m?'Brújula':'Mapa');$('#vista').setAttribute('aria-label',m?'Ver la brújula':'Ver el mapa del recorrido');
+  $('#vista svg').innerHTML=m?'<circle cx="12" cy="12" r="9"/><path d="M15.500 8.500l-2 5-5 2 2-5z"/>':'<circle cx="6" cy="18.500" r="2.500"/><circle cx="18" cy="5.500" r="2.500"/><path d="M8.500 18.500H15a3.250 3.250 0 0 0 0-6.500H9a3.250 3.250 0 0 1 0-6.500h6.500"/>';
+  $('#zoom').hidden=!m||!E||!E.pos}
+$('#vista').onclick=()=>{vista=vista==='mapa'?'brujula':'mapa';zoom=0;verVista();if(E)dibujar()};
 $('#mas').onclick=()=>{if(radio>PASOS[0])zoom--;dibujar()};
 $('#menos').onclick=()=>{if(radio<PASOS[PASOS.length-1])zoom++;dibujar()};
 $('#grabar').onclick=()=>E&&T.grabar(!E.grabando);
@@ -205,8 +320,8 @@ $('#emergencia').onclick=()=>T.emergencia();
 $('#menuBtn').onclick=()=>{$('#hoja').hidden=false;$('#hoja').scrollTop=0;confirmar=0;txt('#borrar','Borrar los recorridos guardados')};
 $('#cerrar').onclick=()=>$('#hoja').hidden=true;
 $('#borrar').onclick=()=>{if(!confirmar){confirmar=1;txt('#borrar','¿Seguro? Tocá de nuevo para borrar todo');return}T.borrar();$('#hoja').hidden=true};
-addEventListener('resize',dibujar);
-marcar();T.modo(modo);txt('#ver','Versión '+T.version());T.lista();
+addEventListener('resize',mover);
+verVista();T.modo(modo);txt('#ver','Versión '+T.version());T.lista();
 </script>
 </body>
 </html>

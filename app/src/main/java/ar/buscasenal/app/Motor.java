@@ -5,10 +5,13 @@ import android.annotation.SuppressLint;
 import android.annotation.TargetApi;
 import android.content.Context;
 import android.content.pm.PackageManager;
+import android.location.GnssMeasurementRequest;
+import android.location.GnssMeasurementsEvent;
 import android.location.GnssStatus;
 import android.location.Location;
 import android.location.LocationListener;
 import android.location.LocationManager;
+import android.location.LocationRequest;
 import android.media.AudioManager;
 import android.media.ToneGenerator;
 import android.os.Build;
@@ -54,7 +57,7 @@ public final class Motor {
 
     /** Un cambio tiene que durar esto para avisar: evita avisos por parpadeos. */
     private static final long ESTABLE_MS = 4000;
-    private static final float PRECISION_MAX_M = 60;
+    private static final float PRECISION_MAX_M = 50;
 
     private final Context ctx;
     private final TelephonyManager tel;
@@ -78,7 +81,13 @@ public final class Motor {
 
     private Location ultima;
     private long ultimaMs;
-    private int satelites = 0;
+    private final Filtro filtro = new Filtro();
+    private boolean ultimaEsGps;
+    private long gpsMs;                // última vez que respondió el GPS
+    private int satelites = 0, satUsados = 0;
+    private boolean dobleFrecuencia;
+    private long ayudaPedida;
+    private Object medicionCompleta;   // GnssMeasurementsEvent.Callback, desde Android 12
 
     private Object escuchaNueva; // TelephonyCallback, solo existe desde Android 12
 
@@ -111,7 +120,9 @@ public final class Motor {
         } catch (RuntimeException ignorado) { /* tablet sin módulo celular */ }
         try {
             if (loc.getAllProviders().contains(LocationManager.GPS_PROVIDER)) {
-                loc.requestLocationUpdates(LocationManager.GPS_PROVIDER, 3000, 0, escuchaGps, Looper.getMainLooper());
+                pedirAyudaSatelital();
+                if (Build.VERSION.SDK_INT >= 31) gpsMaximo();
+                else loc.requestLocationUpdates(LocationManager.GPS_PROVIDER, 1000, 0, escuchaGps, Looper.getMainLooper());
                 loc.registerGnssStatusCallback(escuchaSat, h);
             }
         } catch (RuntimeException ignorado) { /* sin GPS */ }
@@ -127,6 +138,7 @@ public final class Motor {
         } catch (RuntimeException ignorado) { }
         loc.removeUpdates(escuchaGps);
         loc.unregisterGnssStatusCallback(escuchaSat);
+        if (Build.VERSION.SDK_INT >= 31) gpsNormal();
     }
 
     private final Runnable latido = new Runnable() {
@@ -305,12 +317,66 @@ public final class Motor {
 
     // ---------- Ubicación ----------
 
-    private final LocationListener escuchaGps = new LocationListener() {
-        @Override public void onLocationChanged(Location l) {
-            ultima = l;
-            ultimaMs = SystemClock.elapsedRealtime();
-            guardarPunto();
+    /** GPS en alta precisión, sin pausas de ahorro, más la ubicación combinada del sistema de respaldo. */
+    @TargetApi(31)
+    @SuppressLint("MissingPermission")
+    private void gpsMaximo() {
+        LocationRequest p = new LocationRequest.Builder(1000)
+                .setQuality(LocationRequest.QUALITY_HIGH_ACCURACY).setMinUpdateIntervalMillis(500).build();
+        loc.requestLocationUpdates(LocationManager.GPS_PROVIDER, p, ctx.getMainExecutor(), escuchaGps);
+        try {
+            if (loc.hasProvider(LocationManager.FUSED_PROVIDER))
+                loc.requestLocationUpdates(LocationManager.FUSED_PROVIDER, p, ctx.getMainExecutor(), escuchaGps);
+        } catch (RuntimeException ignorado) { /* queda solo el GPS */ }
+        try {
+            GnssMeasurementsEvent.Callback c = new GnssMeasurementsEvent.Callback() { };
+            if (loc.registerGnssMeasurementsCallback(
+                    new GnssMeasurementRequest.Builder().setFullTracking(true).build(), ctx.getMainExecutor(), c))
+                medicionCompleta = c;
+        } catch (RuntimeException ignorado) { /* el teléfono no lo permite */ }
+    }
+
+    @TargetApi(31)
+    private void gpsNormal() {
+        if (medicionCompleta != null)
+            loc.unregisterGnssMeasurementsCallback((GnssMeasurementsEvent.Callback) medicionCompleta);
+        medicionCompleta = null;
+    }
+
+    /** Le pide al sistema que baje la posición de los satélites: si hay internet, ubica mucho más rápido. */
+    private void pedirAyudaSatelital() {
+        long ahora = SystemClock.elapsedRealtime();
+        if (ayudaPedida != 0 && ahora - ayudaPedida < 6 * 3600 * 1000L) return;
+        ayudaPedida = ahora;
+        for (String orden : new String[]{"force_time_injection", "force_xtra_injection", "force_psds_injection"}) {
+            try { loc.sendExtraCommand(LocationManager.GPS_PROVIDER, orden, new Bundle()); }
+            catch (RuntimeException ignorado) { /* orden que este teléfono no tiene */ }
         }
+    }
+
+    private void ubicar(Location l) {
+        if (!activo || !l.hasAccuracy()) return;
+        long ahora = SystemClock.elapsedRealtime();
+        boolean gps = LocationManager.GPS_PROVIDER.equals(l.getProvider());
+        if (gps) gpsMs = ahora;
+        else if (gpsMs != 0 && ahora - gpsMs < 10000) return; // el respaldo solo si el GPS no responde
+        if (ahora - l.getElapsedRealtimeNanos() / 1000000 > 15000) return; // posición vieja
+        if (gps != ultimaEsGps) filtro.reiniciar();
+        boolean vale = filtro.medir(l.getElapsedRealtimeNanos() / 1e9, l.getLatitude(), l.getLongitude(), l.getAccuracy(),
+                l.hasSpeed() ? l.getSpeed() : -1, l.hasBearing() ? l.getBearing() : -1,
+                l.hasSpeedAccuracy() ? l.getSpeedAccuracyMetersPerSecond() : -1);
+        if (!vale) return;
+        Location f = new Location(l);
+        f.setLatitude(filtro.lat());
+        f.setLongitude(filtro.lon());
+        ultima = f;
+        ultimaEsGps = gps;
+        ultimaMs = ahora;
+        guardarPunto();
+    }
+
+    private final LocationListener escuchaGps = new LocationListener() {
+        @Override public void onLocationChanged(Location l) { ubicar(l); }
         // En Android 8 a 10 estos métodos son obligatorios
         @Override public void onStatusChanged(String p, int s, Bundle b) { }
         @Override public void onProviderEnabled(String p) { }
@@ -319,9 +385,18 @@ public final class Motor {
 
     private final GnssStatus.Callback escuchaSat = new GnssStatus.Callback() {
         @Override public void onSatelliteStatusChanged(GnssStatus s) {
-            int n = 0;
-            for (int i = 0; i < s.getSatelliteCount(); i++) if (s.getCn0DbHz(i) > 0) n++;
+            int n = 0, u = 0;
+            boolean doble = false;
+            for (int i = 0; i < s.getSatelliteCount(); i++) {
+                if (s.getCn0DbHz(i) <= 0) continue;
+                n++;
+                if (!s.usedInFix(i)) continue;
+                u++;
+                if (s.hasCarrierFrequencyHz(i) && s.getCarrierFrequencyHz(i) < 1.3e9f) doble = true; // banda L5
+            }
             satelites = n;
+            satUsados = u;
+            dobleFrecuencia = doble;
         }
     };
 
@@ -335,7 +410,8 @@ public final class Motor {
         if (!ultima.hasAccuracy() || ultima.getAccuracy() > PRECISION_MAX_M) return;
         if (haySenal() != senalEstable || modoAvion()) return; // cambiando o en modo avión: esperar
         rastro.agregar(System.currentTimeMillis(), ultima.getLatitude(), ultima.getLongitude(),
-                senalEstable ? dbm() : Rastro.SIN_DATO, nivel(), senalEstable);
+                senalEstable ? dbm() : Rastro.SIN_DATO, nivel(), senalEstable,
+                Math.max(10, ultima.getAccuracy() * 0.7));
     }
 
     Location ubicacion() { return ultima; }
@@ -367,6 +443,8 @@ public final class Motor {
         o.put("otras", !haySenal() && antenasVisibles > 0);
         o.put("gps", gpsPrendido());
         o.put("satelites", satelites);
+        o.put("satUsados", satUsados);
+        o.put("doble", dobleFrecuencia);
         o.put("puntos", rastro.cantidad());
         o.put("revision", rastro.revision());
         if (ultima != null) {
@@ -374,6 +452,8 @@ public final class Motor {
             u.put("lat", ultima.getLatitude());
             u.put("lon", ultima.getLongitude());
             u.put("precision", Math.round(ultima.getAccuracy()));
+            u.put("altura", ultima.hasAltitude() ? Math.round(ultima.getAltitude()) : JSONObject.NULL);
+            u.put("esGps", ultimaEsGps);
             u.put("edad", (SystemClock.elapsedRealtime() - ultimaMs) / 1000);
             if (ultima.hasBearing() && ultima.hasSpeed() && ultima.getSpeed() > 0.7f && ubicacionFresca())
                 u.put("rumbo", ultima.getBearing());

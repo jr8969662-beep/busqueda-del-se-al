@@ -9,6 +9,8 @@ App Android que guarda por dónde pasaste y si había señal. Cuando te quedás 
 - Mide la señal en vivo y muestra si mejora o baja.
 - Guarda el recorrido aunque la pantalla esté apagada, y vibra cuando la señal se pierde o vuelve.
 - Guía por el mismo camino de ida o en línea recta, hasta la última señal, la más cercana o la más fuerte.
+- Brújula con norte verdadero que dice hacia dónde girar, y avisa si está imprecisa o hay metal cerca.
+- GPS en máxima precisión, con un filtro que descarta saltos (`Filtro.java`).
 - Manda tu ubicación y deja marcado el 911.
 
 ## Qué no hace

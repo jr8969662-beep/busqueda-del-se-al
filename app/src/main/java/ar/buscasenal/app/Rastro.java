@@ -23,7 +23,6 @@ public final class Rastro {
 
     public static final int SIN_DATO = 0;
     static final int MAX_PUNTOS = 20000;
-    private static final double SEPARACION_M = 12;
     private static final long CORTE_MS = 15 * 60 * 1000L;
     private static final double CORTE_M = 400;
 
@@ -93,13 +92,18 @@ public final class Rastro {
     }
 
     /** Guarda el punto si aporta algo nuevo. Devuelve true si lo guardó. */
-    public synchronized boolean agregar(long t, double lat, double lon, int dbm, int nivel, boolean senal) {
+    public boolean agregar(long t, double lat, double lon, int dbm, int nivel, boolean senal) {
+        return agregar(t, lat, lon, dbm, nivel, senal, 12);
+    }
+
+    /** separacion: metros mínimos entre puntos; con mala precisión conviene más, para no dibujar garabatos. */
+    public synchronized boolean agregar(long t, double lat, double lon, int dbm, int nivel, boolean senal, double separacion) {
         Punto u = puntos.isEmpty() ? null : puntos.get(puntos.size() - 1);
         boolean inicio = proximoEsInicio || u == null;
         if (!inicio) {
             double d = metros(u.lat, u.lon, lat, lon);
             if (t - u.t > CORTE_MS && d > 50 || d > CORTE_M || t < u.t) inicio = true;
-            else if (d < SEPARACION_M && u.senal == senal) return false;
+            else if (d < separacion && u.senal == senal) return false;
         }
         Punto p = new Punto(t, lat, lon, dbm, nivel, senal, inicio);
         puntos.add(p);

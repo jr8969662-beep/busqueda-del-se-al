@@ -35,13 +35,16 @@ public class MainActivity extends Activity implements SensorEventListener {
     private Motor motor;
     private WebView web;
     private SensorManager sensores;
-    private Sensor brujula;
+    private Sensor brujula, iman;
     private SharedPreferences ajustes;
     private final Handler h = new Handler(Looper.getMainLooper());
     private volatile String modo = "ultimo";
     private boolean lista, visible;
     private long ultimoRumbo;
     private int calidadBrujula = SensorManager.SENSOR_STATUS_ACCURACY_HIGH;
+    private double campo;                 // microteslas, suavizado
+    private double declinacion, campoNormal;
+    private Location lugarCampo;
 
     @SuppressLint({"SetJavaScriptEnabled", "AddJavascriptInterface"})
     @Override protected void onCreate(Bundle b) {
@@ -50,6 +53,8 @@ public class MainActivity extends Activity implements SensorEventListener {
         ajustes = getSharedPreferences("ajustes", MODE_PRIVATE);
         sensores = getSystemService(SensorManager.class);
         brujula = sensores.getDefaultSensor(Sensor.TYPE_ROTATION_VECTOR);
+        if (brujula == null) brujula = sensores.getDefaultSensor(Sensor.TYPE_GEOMAGNETIC_ROTATION_VECTOR);
+        iman = sensores.getDefaultSensor(Sensor.TYPE_MAGNETIC_FIELD);
         web = new WebView(this);
         web.setBackgroundColor(0xFF101A17);
         web.getSettings().setJavaScriptEnabled(true);
@@ -81,7 +86,8 @@ public class MainActivity extends Activity implements SensorEventListener {
         visible = true;
         motor.pantalla = true;
         motor.actualizar();
-        if (brujula != null) sensores.registerListener(this, brujula, SensorManager.SENSOR_DELAY_UI);
+        if (brujula != null) sensores.registerListener(this, brujula, SensorManager.SENSOR_DELAY_GAME);
+        if (iman != null) sensores.registerListener(this, iman, SensorManager.SENSOR_DELAY_UI);
         web.onResume();
         h.post(pintar);
     }
@@ -118,8 +124,13 @@ public class MainActivity extends Activity implements SensorEventListener {
     private final float[] m = new float[9], m2 = new float[9], o = new float[3];
 
     @Override public void onSensorChanged(SensorEvent e) {
+        if (e.sensor == iman) {
+            double c = Math.sqrt(e.values[0] * e.values[0] + e.values[1] * e.values[1] + e.values[2] * e.values[2]);
+            campo = campo == 0 ? c : campo * 0.95 + c * 0.05;
+            return;
+        }
         long ahora = SystemClock.elapsedRealtime();
-        if (!lista || ahora - ultimoRumbo < 80) return;
+        if (!lista || ahora - ultimoRumbo < 45) return;
         ultimoRumbo = ahora;
         SensorManager.getRotationMatrixFromVector(m, e.values);
         float[] usar = m;
@@ -128,15 +139,21 @@ public class MainActivity extends Activity implements SensorEventListener {
             usar = m2;
         }
         SensorManager.getOrientation(usar, o);
-        double g = Math.toDegrees(o[0]);
         Location l = motor.ubicacion();
-        if (l != null) // de norte magnético a norte verdadero
-            g += new GeomagneticField((float) l.getLatitude(), (float) l.getLongitude(),
-                    (float) l.getAltitude(), System.currentTimeMillis()).getDeclination();
-        web.evaluateJavascript(String.format(Locale.US, "App.rumbo(%.1f,%d)", (g + 360) % 360, calidadBrujula), null);
+        if (l != null && (lugarCampo == null || l.distanceTo(lugarCampo) > 5000)) {
+            GeomagneticField f = new GeomagneticField((float) l.getLatitude(), (float) l.getLongitude(),
+                    (float) l.getAltitude(), System.currentTimeMillis());
+            declinacion = f.getDeclination();
+            campoNormal = f.getFieldStrength() / 1000;
+            lugarCampo = l;
+        }
+        double g = Math.toDegrees(o[0]) + declinacion; // de norte magnético a norte verdadero
+        // Un campo muy distinto al de la zona delata metal, un parlante o la funda con imán
+        boolean interferencia = campoNormal > 0 && campo > 0 && Math.abs(campo - campoNormal) > campoNormal * 0.45;
+        web.evaluateJavascript(String.format(Locale.US, "App.rumbo(%.1f,%d,%b)", (g + 360) % 360, calidadBrujula, interferencia), null);
     }
 
-    @Override public void onAccuracyChanged(Sensor s, int a) { calidadBrujula = a; }
+    @Override public void onAccuracyChanged(Sensor s, int a) { if (s == iman) calidadBrujula = a; }
 
     // ---------- Lo que la pantalla le puede pedir al teléfono ----------
 
@@ -182,6 +199,12 @@ public class MainActivity extends Activity implements SensorEventListener {
         /** Abre el teléfono con el número marcado; la llamada la hace la persona. */
         @JavascriptInterface public void emergencia() {
             h.post(() -> abrir(new Intent(Intent.ACTION_DIAL, Uri.parse("tel:911"))));
+        }
+
+        /** Toque corto cuando quedás apuntando bien. */
+        @JavascriptInterface public void toque() {
+            h.post(() -> web.performHapticFeedback(android.view.HapticFeedbackConstants.LONG_PRESS,
+                    android.view.HapticFeedbackConstants.FLAG_IGNORE_VIEW_SETTING));
         }
 
         @JavascriptInterface public void compartir() {
