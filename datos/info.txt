@@ -1,0 +1,27 @@
+pmtiles spec version: 3
+tile type: Vector Protobuf (MVT)
+bounds: (long: -175.344300, lat: -54.842900) (long: 179.328800, lat: 78.229500)
+min zoom: 0
+max zoom: 14
+center: (long: 139.779053, lat: 35.701916)
+center zoom: 14
+addressed tiles count: 1364455
+tile entries count: 1364455
+tile contents count: 1364455
+clustered: true
+internal compression: 2
+tile compression: 2
+format pbf
+strategies <object...>
+tilestats <object...>
+generator tippecanoe v2.28.0
+generator_options tippecanoe -o a.pmtiles -f '-L{"file": "", "format": "csv"}'
+antimeridian_adjusted_bounds -175.344300,-54.842900,179.328800,78.229500
+vector_layers <object...>
+name a.pmtiles
+type overlay
+description a.pmtiles
+version 2
+
+zoom 14 total 49438 argentina 15474 ejemplo {'geometry': {'type': 'Point', 'coordinates': [2764, 436]}, 'properties': {'radio': 'UMTS', 'mcc': 722, 'net': 7, 'area': 41406, 'cell': 13048211, 'unit': 100, 'range': 9188, 'samples': 103, 'changeable': 1, 'created': 1708009037, 'updated': 1708377758, 'averageSignal': 0}, 'id': 0, 'type': 'Feature'}
+relieve 320 cuadros 14.907344 MB max 6715
