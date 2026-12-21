@@ -1,0 +1,54 @@
+name: Preparar datos
+
+on:
+  push:
+    branches: ['datos-**']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  datos:
+    if: "!contains(github.event.head_commit.message, '[skip ci]')"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install numpy pillow mapbox-vector-tile
+      - name: Antenas
+        run: |
+          curl -sL https://github.com/protomaps/go-pmtiles/releases/download/v1.22.1/go-pmtiles_1.22.1_Linux_x86_64.tar.gz | tar xz -C /tmp pmtiles
+          U=https://data.source.coop/smartmaps/opencellid/cellid.pmtiles
+          /tmp/pmtiles show $U | tee datos/info.txt
+          /tmp/pmtiles extract $U /tmp/ar.pmtiles --bbox=-73.6,-55.1,-53.6,-21.7
+          pip install pmtiles
+          python - <<'P'
+          import gzip,json,collections
+          from pmtiles.reader import Reader,MmapSource,all_tiles
+          import mapbox_vector_tile as m, math
+          s=MmapSource(open('/tmp/ar.pmtiles','rb'));r=Reader(s);h=r.header();Z=h['max_zoom'];print(h)
+          out=open('/tmp/antenas.csv','w');n=0;tot=0;ej=None
+          for (z,x,y),d in all_tiles(s):
+              if z!=Z: continue
+              t=m.decode(gzip.decompress(d) if d[:2]==b'\x1f\x8b' else d)
+              for l in t.values():
+                  E=l['extent']
+                  for f in l['features']:
+                      tot+=1;p=f['properties'];ej=ej or f
+                      if f['geometry']['type']!='Point': continue
+                      if str(p.get('mcc',p.get('MCC')))!='722': continue
+                      a,b=f['geometry']['coordinates'];X=(x+a/E)/2**z;Y=(y+1-b/E)/2**z
+                      la=math.degrees(math.atan(math.sinh(math.pi*(1-2*Y))));lo=X*360-180
+                      n+=1;out.write(json.dumps([round(la,6),round(lo,6),p])+'\n')
+          print(Z,tot,n,ej)
+          open('datos/info.txt','a').write(f'\nzoom {Z} total {tot} argentina {n} ejemplo {ej}\n')
+          P
+          gzip -9 -c /tmp/antenas.csv > datos/antenas-crudas.gz
+      - name: Relieve
+        run: python datos/bajar.py | tee -a datos/info.txt
+      - name: Guardar
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add datos && git commit -m "Datos [skip ci]" && git push
