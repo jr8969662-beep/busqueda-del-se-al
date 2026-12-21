@@ -12,6 +12,9 @@ android {
         targetSdk = 34
         // GitHub pasa el número en cada compilación
         versionCode = (project.findProperty("appVersion") as String?)?.toIntOrNull() ?: 1
+        // De dónde se baja la actualización
+        resValue("string", "origen", (project.findProperty("origen") as String?)
+            ?: "https://github.com/jr8969662-beep/busqueda-del-se-al/releases/download/apk/")
         versionName = (project.findProperty("appVersion") as String?) ?: "1"
     }
 

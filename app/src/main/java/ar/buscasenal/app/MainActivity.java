@@ -32,6 +32,8 @@ import org.json.JSONException;
 public class MainActivity extends Activity implements SensorEventListener {
 
     private Motor motor;
+    private Actualizador act;
+    private boolean recienActualizada;
     private WebView web;
     private SensorManager sensores;
     private Sensor brujula, iman;
@@ -49,6 +51,10 @@ public class MainActivity extends Activity implements SensorEventListener {
         super.onCreate(b);
         motor = Motor.get(this);
         ajustes = getSharedPreferences("ajustes", MODE_PRIVATE);
+        act = Actualizador.get(this);
+        long antes = ajustes.getLong("version", 0), ahora = act.instalada();
+        recienActualizada = antes != 0 && antes < ahora;
+        if (antes != ahora) ajustes.edit().putLong("version", ahora).apply();
         sensores = getSystemService(SensorManager.class);
         brujula = sensores.getDefaultSensor(Sensor.TYPE_ROTATION_VECTOR);
         if (brujula == null) brujula = sensores.getDefaultSensor(Sensor.TYPE_GEOMAGNETIC_ROTATION_VECTOR);
@@ -58,7 +64,8 @@ public class MainActivity extends Activity implements SensorEventListener {
         web.setBackgroundColor(0xFF101A17);
         web.getSettings().setJavaScriptEnabled(true);
         web.getSettings().setTextZoom(100);
-        // Solo carga la pantalla que viene dentro de la app; no hay permiso de internet
+        // Solo carga la pantalla que viene dentro de la app: internet se usa nada más que para actualizar
+        web.getSettings().setBlockNetworkLoads(true);
         web.addJavascriptInterface(new Puente(), "Telefono");
         setContentView(web);
         web.loadUrl("file:///android_asset/index.html");
@@ -83,6 +90,7 @@ public class MainActivity extends Activity implements SensorEventListener {
         super.onStart();
         visible = true;
         motor.pantalla = true;
+        act.enPantalla = true;
         motor.actualizar();
         if (brujula != null) sensores.registerListener(this, brujula, SensorManager.SENSOR_DELAY_GAME);
         if (iman != null) sensores.registerListener(this, iman, SensorManager.SENSOR_DELAY_UI);
@@ -93,6 +101,8 @@ public class MainActivity extends Activity implements SensorEventListener {
     @Override protected void onStop() {
         visible = false;
         motor.pantalla = false;
+        act.enPantalla = false;
+        act.alSalir();
         motor.actualizar();
         sensores.unregisterListener(this);
         h.removeCallbacks(pintar);
@@ -108,9 +118,10 @@ public class MainActivity extends Activity implements SensorEventListener {
     private final Runnable pintar = new Runnable() {
         @Override public void run() {
             if (!visible) return;
+            act.revisar();
             if (lista) {
                 try {
-                    web.evaluateJavascript("App.estado(" + motor.estado() + ")", null);
+                    web.evaluateJavascript("App.estado(" + motor.estado().put("act", act.estado()) + ")", null);
                 } catch (JSONException ignorado) { }
             }
             h.postDelayed(this, 1000);
@@ -184,6 +195,20 @@ public class MainActivity extends Activity implements SensorEventListener {
 
         @JavascriptInterface public void ajustesGps() {
             h.post(() -> abrir(new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS)));
+        }
+
+        @JavascriptInterface public void permitirActualizar() {
+            h.post(() -> abrir(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                    Uri.fromParts("package", getPackageName(), null))));
+        }
+
+        @JavascriptInterface public void instalar() { act.instalarAhora(); }
+
+        /** true una sola vez, la primera que se abre después de actualizarse. */
+        @JavascriptInterface public boolean recienActualizada() {
+            boolean r = recienActualizada;
+            recienActualizada = false;
+            return r;
         }
 
         @JavascriptInterface public void borrar() { h.post(() -> motor.rastro.borrar()); }
