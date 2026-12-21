@@ -1,0 +1,46 @@
+name: Armar APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: apk
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Probar los cálculos de la guía
+        run: |
+          javac -encoding UTF-8 -d /tmp/p app/src/main/java/ar/buscasenal/app/Rastro.java pruebas/PruebaRastro.java
+          java -cp /tmp/p PruebaRastro
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+      - name: Número de versión
+        id: ver
+        run: echo "n=$(git rev-list --count HEAD)" >> "$GITHUB_OUTPUT"
+      - name: Compilar
+        run: gradle assembleRelease lintRelease --no-daemon --stacktrace -PappVersion=${{ steps.ver.outputs.n }}
+      - name: Revisión de Android
+        run: grep -E "Error:|errors" -A3 app/build/reports/lint-results-release.txt || true
+      - name: Publicar descarga
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          N: ${{ steps.ver.outputs.n }}
+        run: |
+          cp app/build/outputs/apk/release/app-release.apk BuscaSenal.apk
+          gh release view apk >/dev/null 2>&1 || gh release create apk --title "Busca Señal" --notes "" --latest
+          gh release upload apk BuscaSenal.apk --clobber
+          gh release edit apk --title "Busca Señal v$N" --notes "Versión **$N**. Bajá BuscaSenal.apk y abrilo en el teléfono."

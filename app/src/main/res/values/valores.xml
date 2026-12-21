@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">Busca Señal</string>
+    <color name="fondo">#101A17</color>
+    <style name="Tema" parent="android:Theme.Material.NoActionBar">
+        <item name="android:statusBarColor">@color/fondo</item>
+        <item name="android:navigationBarColor">@color/fondo</item>
+        <item name="android:windowBackground">@color/fondo</item>
+    </style>
+</resources>
